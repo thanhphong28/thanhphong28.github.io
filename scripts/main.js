@@ -1,293 +1,483 @@
-/* ============================================
-   PORTFOLIO — Butter-Smooth Performance JS
-   Optimized for 60fps scroll & transitions
-   ============================================ */
+/* ============================================================
+   PORTFOLIO — 60/120Hz Chrome 3D Scroll-Morph & Zero-Lag Engine
+   Sleep-Capable rAF Loop, Zero Idle CPU, Single-Video Culling
+   ============================================================ */
 
 document.addEventListener("DOMContentLoaded", () => {
-  /* ── 0. Adaptive Hardware Benchmark & Performance Tier Detection ── */
-  const isLowSpecDevice = () => {
-    const cores = navigator.hardwareConcurrency || 4;
-    const memory = navigator.deviceMemory || 4;
-    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    const saveData = connection && (connection.saveData || connection.effectiveType === '2g' || connection.effectiveType === 'slow-2g');
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    return cores < 4 || memory < 4 || (isMobile && cores < 6) || saveData || prefersReducedMotion;
+  /* ── 1. Unified Sleep-Capable 3D Scroll Choreography Engine ── */
+  const scrollProgress = document.getElementById("scrollProgress");
+  const sigil3d = document.getElementById("sigil3d");
+  const heroLine1 = document.getElementById("heroLine1");
+  const heroLine2 = document.getElementById("heroLine2");
+  const expTimeline = document.getElementById("experienceTimeline");
+  const expSpineFill = document.getElementById("expSpineFill");
+  const expNodes = [...document.querySelectorAll(".exp-node")];
+  const stackCards = [...document.querySelectorAll(".stack-card")];
+  const archiveRunway = document.getElementById("archiveRunway");
+  const archiveRows = [...document.querySelectorAll(".archive-row")];
+  const archiveStage = document.getElementById("archiveStage");
+  const archiveVideo = document.getElementById("archiveVideo");
+  const stageUrl = document.getElementById("stageUrl");
+  const stageTitle = document.getElementById("stageTitle");
+  const stageDesc = document.getElementById("stageDesc");
+  const stageLink = document.getElementById("stageLink");
+  const stagePlayToggle = document.getElementById("stagePlayToggle");
+
+  let userPaused = false;
+  let stageInView = false;
+  let activeArchiveIdx = 0;
+
+  const syncPlayButton = () => {
+    if (!stagePlayToggle || !archiveVideo) return;
+    const isPlaying = !archiveVideo.paused && !archiveVideo.ended;
+    stagePlayToggle.innerHTML = isPlaying
+      ? `<i class="fas fa-pause" aria-hidden="true"></i><span>Đang phát</span>`
+      : `<i class="fas fa-play" aria-hidden="true"></i><span>Tạm dừng</span>`;
   };
 
-  const isLowSpec = isLowSpecDevice();
-  document.body.classList.add(isLowSpec ? "low-spec" : "high-spec");
+  const selectArchiveRow = (row, idx) => {
+    if (!row) return;
+    activeArchiveIdx = idx;
 
-  /* ── 0.1 Cinematic Intro Preloader ("Breeze Boy") & Staged Entrance ── */
-  const preloader = document.getElementById("preloader");
-  const heroSpline = document.getElementById("heroSpline");
-  let preloaderDismissed = false;
-  const startTime = Date.now();
-  const MIN_DISPLAY_TIME = isLowSpec ? 600 : 1100; // Ultra-snappy loading for world-class speed
+    archiveRows.forEach((btn, i) => {
+      const active = i === idx;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+      if (!active) btn.style.setProperty("--row-progress", "0");
+    });
 
-  const dismissPreloader = () => {
-    if (preloaderDismissed) return;
-    
-    const elapsedTime = Date.now() - startTime;
-    const remainingTime = Math.max(0, MIN_DISPLAY_TIME - elapsedTime);
+    const videoSrc = row.getAttribute("data-video");
+    const posterSrc = row.getAttribute("data-poster");
+    const urlText = row.getAttribute("data-url");
+    const titleText = row.getAttribute("data-title");
+    const descText = row.getAttribute("data-desc");
+    const linkHref = row.getAttribute("data-link");
+    const linkLabel = row.getAttribute("data-link-label");
 
-    setTimeout(() => {
-      if (preloaderDismissed) return;
-      preloaderDismissed = true;
+    if (stageUrl && urlText) stageUrl.textContent = urlText;
+    if (stageTitle && titleText) stageTitle.textContent = titleText;
+    if (stageDesc && descText) stageDesc.textContent = descText;
+    if (stageLink && linkHref) {
+      stageLink.href = linkHref;
+      const span = stageLink.querySelector("span");
+      if (span && linkLabel) span.textContent = linkLabel;
+    }
 
-      // Trigger staggered entrance for Navbar, Hero info & profile card
-      document.body.classList.add("loaded");
-
-      if (preloader) {
-        preloader.classList.add("fade-out");
-        setTimeout(() => {
-          if (preloader.parentNode) {
-            preloader.remove();
-          }
-        }, 700);
+    if (archiveVideo && videoSrc) {
+      if (posterSrc) archiveVideo.poster = posterSrc;
+      if (!archiveVideo.src.endsWith(videoSrc)) {
+        archiveVideo.src = videoSrc;
+        archiveVideo.load();
       }
-    }, remainingTime);
+      if (!userPaused && stageInView) {
+        archiveVideo.play().then(syncPlayButton).catch(() => syncPlayButton());
+      } else {
+        syncPlayButton();
+      }
+    }
   };
 
-  // Listen for Spline 3D scene load completion (if enabled)
-  if (heroSpline && !isLowSpec) {
-    heroSpline.addEventListener("load", dismissPreloader);
-    heroSpline.addEventListener("load-complete", dismissPreloader);
-  }
+  // Keyframes for persistent 3D Chrome Sigil across scroll progress [0..1]
+  // [progress, xVW, yVH, scale, rotX, rotY, rotZ, opacity]
+  const sigilKeyframes = [
+    [0.00,  0,   0,  0.96,   6, -12,   0, 0.16],
+    [0.18, 22,  -4,  0.76,  14,  28,  18, 0.14],
+    [0.42, -24,  2,  0.88, -10, -24,  42, 0.11],
+    [0.68, 20,   4,  0.80,  12,  32,  76, 0.13],
+    [0.86, -16, -2,  0.72,  -8, -20, 108, 0.12],
+    [1.00,  0,   0,  0.84,   4,  10, 135, 0.15]
+  ];
 
-  // Fallback timer: guarantees page smoothly unlocks after max 1.8s
-  setTimeout(dismissPreloader, isLowSpec ? 1000 : 1800);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
-  /* ── 0.2 Universal Spline 3D Robot Cursor-Tracking Engine ── */
-  /* Ensures robot looks at the cursor everywhere: across text, profile cards, buttons, etc. */
-  if (heroSpline && !isLowSpec) {
-    let ticking = false;
-    let cachedCanvas = null;
-
-    const getTargetCanvas = () => {
-      if (cachedCanvas && cachedCanvas.isConnected) return cachedCanvas;
-      if (heroSpline.shadowRoot) {
-        cachedCanvas = heroSpline.shadowRoot.querySelector("canvas");
+  const sampleSigil = (p) => {
+    for (let i = 0; i < sigilKeyframes.length - 1; i++) {
+      const a = sigilKeyframes[i];
+      const b = sigilKeyframes[i + 1];
+      if (p >= a[0] && p <= b[0]) {
+        const span = b[0] - a[0] || 1;
+        const t = (p - a[0]) / span;
+        return {
+          x: lerp(a[1], b[1], t),
+          y: lerp(a[2], b[2], t),
+          scale: lerp(a[3], b[3], t),
+          rx: lerp(a[4], b[4], t),
+          ry: lerp(a[5], b[5], t),
+          rz: lerp(a[6], b[6], t),
+          op: lerp(a[7], b[7], t)
+        };
       }
-      return cachedCanvas;
-    };
+    }
+    const last = sigilKeyframes[sigilKeyframes.length - 1];
+    return { x: last[1], y: last[2], scale: last[3], rx: last[4], ry: last[5], rz: last[6], op: last[7] };
+  };
 
-    const forwardCursor = (e) => {
-      if (ticking) return;
-      ticking = true;
+  // Cache layout geometry on load & resize to avoid forced reflows inside rAF
+  let maxScroll = 1;
+  let winH = window.innerHeight || 900;
+  let winW = window.innerWidth || 1440;
+  let expTop = 0;
+  let expHeight = 1;
+  let expNodeOffsets = [];
+  let stackCardTops = [];
+  let stackCardHeights = [];
+  let runwayTop = 0;
+  let runwayScrollable = 1;
 
-      requestAnimationFrame(() => {
-        try {
-          const canvas = getTargetCanvas();
-          if (canvas && e.target !== canvas) {
-            // PointerEvent for Spline runtime (@splinetool/runtime / @splinetool/viewer v1.12+)
-            const pointerProps = {
-              clientX: e.clientX,
-              clientY: e.clientY,
-              screenX: e.screenX,
-              screenY: e.screenY,
-              pageX: e.pageX,
-              pageY: e.pageY,
-              pointerId: e.pointerId || 1,
-              pointerType: e.pointerType || "mouse",
-              isPrimary: true,
-              pressure: e.pressure || 0,
-              width: 1,
-              height: 1,
-              bubbles: true,
-              cancelable: true,
-              composed: true
-            };
+  const measureLayout = () => {
+    winH = window.innerHeight || 900;
+    winW = window.innerWidth || 1440;
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - winH);
 
-            const pEvent = new PointerEvent("pointermove", pointerProps);
-            canvas.dispatchEvent(pEvent);
-            heroSpline.dispatchEvent(new PointerEvent("pointermove", pointerProps));
+    if (expTimeline) {
+      const rect = expTimeline.getBoundingClientRect();
+      expTop = rect.top + window.scrollY;
+      expHeight = Math.max(1, rect.height);
+      expNodeOffsets = expNodes.map((n) => n.getBoundingClientRect().top + window.scrollY);
+    }
 
-            // MouseEvent for standard Three.js canvas mouse listeners
-            const mEvent = new MouseEvent("mousemove", {
-              clientX: e.clientX,
-              clientY: e.clientY,
-              screenX: e.screenX,
-              screenY: e.screenY,
-              pageX: e.pageX,
-              pageY: e.pageY,
-              bubbles: true,
-              cancelable: true,
-              composed: true
-            });
-            canvas.dispatchEvent(mEvent);
-          }
-        } catch (_) {}
-        ticking = false;
+    if (stackCards.length > 0 && winW > 960) {
+      // Measure natural unstacked flow positions via offsetTop relative to document
+      stackCardTops = stackCards.map((c) => {
+        let top = 0;
+        let el = c;
+        while (el) {
+          top += el.offsetTop || 0;
+          el = el.offsetParent;
+        }
+        return top;
       });
-    };
+      stackCardHeights = stackCards.map((c) => c.offsetHeight || 420);
+    }
 
-    window.addEventListener("pointermove", forwardCursor, { passive: true });
-    window.addEventListener("mousemove", forwardCursor, { passive: true });
+    if (archiveRunway && winW > 1024) {
+      const rect = archiveRunway.getBoundingClientRect();
+      runwayTop = rect.top + window.scrollY;
+      runwayScrollable = Math.max(1, rect.height - winH * 0.85);
+    }
+  };
+
+  let targetScrollY = window.scrollY;
+  let currentScrollY = window.scrollY;
+  let targetPtrX = 0;
+  let targetPtrY = 0;
+  let currentPtrX = 0;
+  let currentPtrY = 0;
+  let rafId = null;
+
+  const applyFrame = () => {
+    const progress = clamp(currentScrollY / maxScroll, 0, 1);
+
+    // 1. Top Scroll Progress Bar
+    if (scrollProgress) {
+      scrollProgress.style.transform = `scaleX(${progress})`;
+    }
+
+    // 2. Persistent 3D Chrome Sigil Morphing
+    if (sigil3d && !prefersReducedMotion) {
+      const k = sampleSigil(progress);
+      const tiltX = k.rx + currentPtrY * -10;
+      const tiltY = k.ry + currentPtrX * 14;
+      sigil3d.style.transform = `translate3d(${k.x.toFixed(2)}vw, ${k.y.toFixed(2)}vh, 0) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) rotateZ(${k.rz.toFixed(2)}deg) scale(${k.scale.toFixed(3)})`;
+      sigil3d.style.opacity = k.op.toFixed(3);
+    }
+
+    // 3. Hero Kinetic Split-Type Drift
+    if (heroLine1 && heroLine2 && !prefersReducedMotion) {
+      const heroDrift = clamp(currentScrollY / (winH * 0.85), 0, 1);
+      const dx = heroDrift * 38;
+      heroLine1.style.transform = `translate3d(${-dx.toFixed(1)}px, 0, 0)`;
+      heroLine2.style.transform = `translate3d(${dx.toFixed(1)}px, 0, 0)`;
+    }
+
+    // 4. Experience Vertical Spine Illumination
+    if (expSpineFill && expHeight > 1) {
+      const triggerY = currentScrollY + winH * 0.58;
+      const expRatio = clamp((triggerY - expTop) / expHeight, 0.12, 1);
+      expSpineFill.style.transform = `scaleY(${expRatio.toFixed(3)})`;
+
+      expNodes.forEach((node, idx) => {
+        const nodeY = expNodeOffsets[idx] || 0;
+        node.classList.toggle("is-lit", idx === 0 || triggerY >= nodeY + 30);
+      });
+    }
+
+    // 5. Personal Projects 3D Sticky-Stacking Recession (Desktop > 960px)
+    if (stackCards.length > 1 && winW > 960 && !prefersReducedMotion) {
+      const deckRectTop = stackCardTops[0] || 0;
+      for (let i = 0; i < stackCards.length - 1; i++) {
+        const card = stackCards[i];
+        const stickyTop = 82 + i * 14;
+        const nextStickyTop = 82 + (i + 1) * 14;
+        const cardH = stackCardHeights[i] || 420;
+        const gap = 36;
+
+        // Calculate natural scroll distance when card i+1 approaches its sticky position over card i
+        const startPinScroll = (deckRectTop + i * (cardH + gap)) - stickyTop;
+        const endOverlapScroll = startPinScroll + cardH + gap - (nextStickyTop - stickyTop);
+        const span = Math.max(120, endOverlapScroll - startPinScroll);
+        const overlap = clamp((currentScrollY - startPinScroll) / span, 0, 1);
+
+        if (overlap > 0.001) {
+          const scale = 1 - overlap * 0.065;
+          const rotX = overlap * -4.5;
+          const liftY = overlap * 10;
+          const opacity = 1 - overlap * 0.28;
+          card.style.transform = `perspective(1200px) translate3d(0, ${-liftY.toFixed(1)}px, 0) rotateX(${rotX.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+          card.style.opacity = opacity.toFixed(3);
+        } else {
+          card.style.transform = "none";
+          card.style.opacity = "1";
+        }
+      }
+    }
+
+    // 6. Featured Academic Projects Scroll-Driven Auto-Switching (Desktop > 1024px)
+    if (archiveRunway && archiveRows.length > 0 && winW > 1024 && !prefersReducedMotion) {
+      const inRunway = currentScrollY >= runwayTop - 160 && currentScrollY <= runwayTop + runwayScrollable + 140;
+      if (inRunway) {
+        const runwayProg = clamp((currentScrollY - (runwayTop - 88)) / runwayScrollable, 0, 0.9999);
+        const scaled = runwayProg * archiveRows.length;
+        const targetIdx = clamp(Math.floor(scaled), 0, archiveRows.length - 1);
+        const localProg = clamp(scaled - targetIdx, 0, 1);
+
+        if (targetIdx !== activeArchiveIdx) {
+          selectArchiveRow(archiveRows[targetIdx], targetIdx);
+        }
+        archiveRows[activeArchiveIdx].style.setProperty("--row-progress", localProg.toFixed(3));
+      }
+    }
+  };
+
+  const tick = () => {
+    currentScrollY += (targetScrollY - currentScrollY) * 0.16;
+    currentPtrX += (targetPtrX - currentPtrX) * 0.09;
+    currentPtrY += (targetPtrY - currentPtrY) * 0.09;
+
+    applyFrame();
+
+    const scrollSettled = Math.abs(targetScrollY - currentScrollY) < 0.35;
+    const ptrSettled = Math.abs(targetPtrX - currentPtrX) < 0.002 && Math.abs(targetPtrY - currentPtrY) < 0.002;
+
+    if (scrollSettled && ptrSettled) {
+      currentScrollY = targetScrollY;
+      currentPtrX = targetPtrX;
+      currentPtrY = targetPtrY;
+      applyFrame();
+      rafId = null;
+      return;
+    }
+
+    rafId = requestAnimationFrame(tick);
+  };
+
+  const scheduleTick = () => {
+    if (!rafId) {
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+
+  measureLayout();
+  applyFrame();
+
+  window.addEventListener("scroll", () => {
+    targetScrollY = window.scrollY;
+    scheduleTick();
+  }, { passive: true });
+
+  window.addEventListener("resize", () => {
+    measureLayout();
+    scheduleTick();
+  }, { passive: true });
+
+  // Subtle Hero pointer tilt for Chrome Sigil (desktop pointer only)
+  const heroSection = document.getElementById("home");
+  if (heroSection && !prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
+    heroSection.addEventListener("pointermove", (e) => {
+      targetPtrX = (e.clientX / (winW || 1)) - 0.5;
+      targetPtrY = (e.clientY / (winH || 1)) - 0.5;
+      scheduleTick();
+    }, { passive: true });
+
+    heroSection.addEventListener("pointerleave", () => {
+      targetPtrX = 0;
+      targetPtrY = 0;
+      scheduleTick();
+    }, { passive: true });
   }
 
-  /* ── 1. Navbar & Mobile Menu ── */
+  /* ── 2. Navbar Scrolled State (IntersectionObserver Sentinel) ── */
   const navbar = document.getElementById("navbar");
+  if (navbar) {
+    const sentinel = document.createElement("div");
+    sentinel.style.cssText = "position:absolute;top:24px;width:1px;height:1px;pointer-events:none;";
+    document.body.prepend(sentinel);
+
+    new IntersectionObserver(([entry]) => {
+      navbar.classList.toggle("scrolled", !entry.isIntersecting);
+    }, { threshold: 0 }).observe(sentinel);
+  }
+
+  /* ── 3. Mobile Navigation Drawer ── */
   const navToggle = document.querySelector(".nav-toggle");
   const mobileNav = document.getElementById("mobileNav");
+
+  const closeDrawer = () => {
+    if (!mobileNav || !navToggle) return;
+    mobileNav.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+    mobileNav.setAttribute("aria-hidden", "true");
+  };
 
   if (navToggle && mobileNav) {
     navToggle.addEventListener("click", () => {
       const isOpen = mobileNav.classList.toggle("open");
       navToggle.setAttribute("aria-expanded", String(isOpen));
+      mobileNav.setAttribute("aria-hidden", String(!isOpen));
     });
 
     mobileNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileNav.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
+      link.addEventListener("click", closeDrawer);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && mobileNav.classList.contains("open")) {
+        closeDrawer();
+        navToggle.focus();
+      }
+    });
+  }
+
+  /* ── 4. Active Section Scroll Spy ── */
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll(".nav-links a");
+
+  if (sections.length > 0 && navLinks.length > 0) {
+    const spyObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute("id");
+          navLinks.forEach((link) => {
+            link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+          });
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+
+    sections.forEach((sec) => spyObserver.observe(sec));
+  }
+
+  /* ── 5. Scroll Reveal (Below-Fold Only, Zero Hidden Sections) ── */
+  const revealItems = document.querySelectorAll(".reveal");
+  if (revealItems.length > 0 && !prefersReducedMotion) {
+    const viewBottom = window.innerHeight * 0.96;
+    const belowFold = [];
+
+    revealItems.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top > viewBottom) {
+        el.classList.add("reveal-pending");
+        belowFold.push(el);
+      }
+    });
+
+    if (belowFold.length > 0) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05, rootMargin: "0px 0px -20px 0px" });
+
+      belowFold.forEach((el) => revealObserver.observe(el));
+    }
+  }
+
+  /* ── 6. Interactive Academic Archive & Single-Video Cinema Stage ── */
+  if (archiveRows.length > 0) {
+    archiveRows.forEach((row, idx) => {
+      row.addEventListener("click", () => {
+        userPaused = false;
+        selectArchiveRow(row, idx);
+
+        if (archiveRunway && winW > 1024 && !prefersReducedMotion) {
+          const targetY = (runwayTop - 88) + ((idx + 0.2) / archiveRows.length) * runwayScrollable;
+          window.scrollTo({ top: targetY, behavior: "smooth" });
+        }
       });
     });
   }
 
-  /* ── 2. Scroll Sentinel for Navbar Glass State ── */
-  if (navbar) {
-    const sentinel = document.createElement("div");
-    sentinel.style.cssText = "position:absolute;top:40px;width:1px;height:1px;pointer-events:none;";
-    document.body.prepend(sentinel);
-
-    const navObserver = new IntersectionObserver(
-      ([entry]) => {
-        navbar.classList.toggle("scrolled", !entry.isIntersecting);
-      },
-      { threshold: 0 }
-    );
-    navObserver.observe(sentinel);
+  if (stagePlayToggle && archiveVideo) {
+    stagePlayToggle.addEventListener("click", () => {
+      if (archiveVideo.paused) {
+        userPaused = false;
+        archiveVideo.play().then(syncPlayButton).catch(() => {});
+      } else {
+        userPaused = true;
+        archiveVideo.pause();
+        syncPlayButton();
+      }
+    });
   }
 
-  /* ── 3. Active Nav Link Scroll Spy ── */
-  const sections = document.querySelectorAll("section[id]");
-  const navLinks = document.querySelectorAll(".nav-center a");
-
-  if (sections.length > 0 && navLinks.length > 0) {
-    const spyObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.getAttribute("id");
-            navLinks.forEach((link) => {
-              link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
-            });
-          }
-        });
-      },
-      { rootMargin: "-30% 0px -60% 0px" }
-    );
-    sections.forEach((sec) => spyObserver.observe(sec));
+  if (archiveStage && archiveVideo) {
+    new IntersectionObserver(([entry]) => {
+      stageInView = entry.isIntersecting;
+      if (stageInView && !userPaused) {
+        archiveVideo.play().then(syncPlayButton).catch(() => syncPlayButton());
+      } else {
+        archiveVideo.pause();
+        syncPlayButton();
+      }
+    }, { threshold: 0.15 }).observe(archiveStage);
   }
 
-  /* ── 4. Dynamic Role Rotation ── */
-  const roleTextEl = document.getElementById("roleText");
-  if (roleTextEl) {
-    const roles = ["DEVELOPER", "DESIGNER", "ENGINEER", "CREATOR"];
-    let roleIndex = 0;
-
-    setInterval(() => {
-      roleIndex = (roleIndex + 1) % roles.length;
-      roleTextEl.style.opacity = "0";
-      roleTextEl.style.transform = "translateY(6px)";
-
-      setTimeout(() => {
-        roleTextEl.textContent = roles[roleIndex];
-        roleTextEl.style.opacity = "1";
-        roleTextEl.style.transform = "translateY(0)";
-      }, 300);
-    }, 3000);
-
-    roleTextEl.style.transition = "opacity 0.3s ease, transform 0.3s ease";
-  }
-
-  /* ── 5. GPU Offscreen Culling & Complete Freeze for Hero 3D Robot Stage ── */
-  const globalSplineStage = document.getElementById("splineStage");
-  const homeSection = document.getElementById("home");
-  if (homeSection && globalSplineStage && !isLowSpec) {
-    const heroObserver = new IntersectionObserver(
-      ([entry]) => {
-        const isVisible = entry.isIntersecting;
-        globalSplineStage.classList.toggle("faded", !isVisible);
-        globalSplineStage.style.display = isVisible ? "block" : "none";
-      },
-      { threshold: 0.05 }
-    );
-    heroObserver.observe(homeSection);
-  }
-
-  /* ── 6. Spotlight Card Engine (GPU-Optimized with Hover Detection) ── */
-  const spotlightCards = document.querySelectorAll(".spotlight-card");
-  const hasTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
-
-  spotlightCards.forEach((card) => {
-    let ticking = false;
-
-    // Promote to composite layer on hover start, release on leave
-    card.addEventListener("mouseenter", () => {
-      card.style.willChange = "transform, box-shadow";
-    }, { passive: true });
-
-    card.addEventListener("mouseleave", () => {
-      setTimeout(() => {
-        card.style.willChange = "auto";
-      }, 400);
-    }, { passive: true });
-
-    if (!hasTouch && !isLowSpec) {
-      card.addEventListener("mousemove", (e) => {
-        if (!ticking) {
-          requestAnimationFrame(() => {
-            const rect = card.getBoundingClientRect();
-            card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-            card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
-            ticking = false;
-          });
-          ticking = true;
-        }
-      }, { passive: true });
-    }
-  });
-
-  /* ── 7. Live Vietnam Time Clock ── */
+  /* ── 7. Live Saigon Clock (Tabular Numerals) ── */
   const localClockEl = document.getElementById("localClock");
   if (localClockEl) {
+    const formatter = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Ho_Chi_Minh",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false
+    });
     const updateClock = () => {
-      const now = new Date();
-      const options = {
-        timeZone: "Asia/Ho_Chi_Minh",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: true,
-      };
-      localClockEl.textContent = now.toLocaleTimeString("en-US", options);
+      localClockEl.textContent = formatter.format(new Date());
     };
     updateClock();
     setInterval(updateClock, 1000);
   }
 
-  /* ── 8. One-Click Copy Email Micro-Action ── */
+  /* ── 8. One-Click Copy Email ── */
   const copyEmailBtn = document.getElementById("copyEmailBtn");
   if (copyEmailBtn) {
+    const hintEl = copyEmailBtn.querySelector(".copy-hint");
     copyEmailBtn.addEventListener("click", async () => {
       const email = copyEmailBtn.getAttribute("data-email") || "777thanhphong@gmail.com";
       try {
         await navigator.clipboard.writeText(email);
-        const originalHtml = copyEmailBtn.innerHTML;
-        copyEmailBtn.innerHTML = `<i class="fas fa-check" style="color: var(--emerald);"></i> <span style="color: var(--emerald);">Đã sao chép!</span>`;
-        setTimeout(() => {
-          copyEmailBtn.innerHTML = originalHtml;
-        }, 2200);
+        if (hintEl) {
+          hintEl.textContent = "Đã sao chép";
+          hintEl.style.color = "var(--emerald)";
+          setTimeout(() => {
+            hintEl.textContent = "Sao chép";
+            hintEl.style.color = "";
+          }, 2200);
+        }
       } catch (err) {
         console.error("Clipboard copy failed:", err);
       }
     });
   }
 
-  /* ── 8.1 Contact Form Submission via FormSubmit AJAX ── */
+  /* ── 9. Contact Form AJAX (FormSubmit) ── */
   const contactForm = document.getElementById("contactForm");
   const contactSubmitBtn = document.getElementById("contactSubmitBtn");
   const contactFormStatus = document.getElementById("contactFormStatus");
@@ -296,31 +486,23 @@ document.addEventListener("DOMContentLoaded", () => {
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      const nameInput = document.getElementById("contactName");
-      const emailInput = document.getElementById("contactEmail");
-      const messageInput = document.getElementById("contactMessage");
-
-      const name = nameInput ? nameInput.value.trim() : "";
-      const email = emailInput ? emailInput.value.trim() : "";
-      const message = messageInput ? messageInput.value.trim() : "";
+      const name = document.getElementById("contactName")?.value.trim() || "";
+      const email = document.getElementById("contactEmail")?.value.trim() || "";
+      const message = document.getElementById("contactMessage")?.value.trim() || "";
 
       if (!name || !email || !message) {
         if (contactFormStatus) {
           contactFormStatus.className = "form-status-msg error";
-          contactFormStatus.innerHTML = `<i class="fas fa-exclamation-circle"></i> <div>Vui lòng điền đầy đủ tất cả các trường thông tin.</div>`;
+          contactFormStatus.innerHTML = `<i class="fas fa-exclamation-circle" aria-hidden="true"></i> <div>Vui lòng điền đầy đủ thông tin trước khi gửi.</div>`;
           contactFormStatus.style.display = "flex";
         }
         return;
       }
 
-      // Set Loading State
       const originalBtnHtml = contactSubmitBtn.innerHTML;
       contactSubmitBtn.disabled = true;
-      contactSubmitBtn.innerHTML = `<i class="fas fa-circle-notch fa-spin"></i> <span>Đang gửi tin nhắn...</span>`;
-      
-      if (contactFormStatus) {
-        contactFormStatus.style.display = "none";
-      }
+      contactSubmitBtn.innerHTML = `<i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> <span>Đang gửi tin nhắn...</span>`;
+      if (contactFormStatus) contactFormStatus.style.display = "none";
 
       try {
         const response = await fetch("https://formsubmit.co/ajax/777thanhphong@gmail.com", {
@@ -330,9 +512,9 @@ document.addEventListener("DOMContentLoaded", () => {
             "Accept": "application/json"
           },
           body: JSON.stringify({
-            name: name,
-            email: email,
-            message: message,
+            name,
+            email,
+            message,
             _subject: `[Portfolio Contact] Tin nhắn mới từ ${name}`,
             _template: "table",
             _captcha: "false"
@@ -340,41 +522,18 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         const data = await response.json();
-
         if (response.ok && (data.success === "true" || data.success === true)) {
-          // Success State
-          contactSubmitBtn.innerHTML = `<i class="fas fa-check"></i> <span>Đã gửi thành công!</span>`;
-          contactSubmitBtn.style.background = "var(--emerald)";
-          contactSubmitBtn.style.borderColor = "var(--emerald)";
-
+          contactSubmitBtn.innerHTML = `<i class="fas fa-check" aria-hidden="true"></i> <span>Đã gửi thành công</span>`;
           if (contactFormStatus) {
             contactFormStatus.className = "form-status-msg success";
-            contactFormStatus.innerHTML = `<i class="fas fa-check-circle"></i> <div><strong>Đã gửi tin về email gửi Phong, hãy chờ phản hồi!</strong> Trang sẽ tự động quay về trang chủ sau giây lát...</div>`;
+            contactFormStatus.innerHTML = `<i class="fas fa-check-circle" aria-hidden="true"></i> <div>Tin nhắn đã được gửi tới Nguyễn Thanh Phong. Cảm ơn bạn đã liên hệ.</div>`;
             contactFormStatus.style.display = "flex";
           }
-
           contactForm.reset();
-
-          // Auto-scroll back to Home / Top after 2.2 seconds
           setTimeout(() => {
-            window.scrollTo({
-              top: 0,
-              behavior: "smooth"
-            });
-            if (history.pushState) {
-              history.pushState(null, null, "#home");
-            }
-
-            setTimeout(() => {
-              contactSubmitBtn.disabled = false;
-              contactSubmitBtn.innerHTML = originalBtnHtml;
-              contactSubmitBtn.style.background = "";
-              contactSubmitBtn.style.borderColor = "";
-              if (contactFormStatus) {
-                contactFormStatus.style.display = "none";
-              }
-            }, 1200);
-          }, 2200);
+            contactSubmitBtn.disabled = false;
+            contactSubmitBtn.innerHTML = originalBtnHtml;
+          }, 2600);
         } else {
           throw new Error(data.message || "Gửi không thành công");
         }
@@ -382,107 +541,42 @@ document.addEventListener("DOMContentLoaded", () => {
         console.error("Form submission error:", err);
         contactSubmitBtn.disabled = false;
         contactSubmitBtn.innerHTML = originalBtnHtml;
-
         if (contactFormStatus) {
           contactFormStatus.className = "form-status-msg error";
           const mailtoFallback = `mailto:777thanhphong@gmail.com?subject=${encodeURIComponent(`[Portfolio] Liên hệ từ ${name}`)}&body=${encodeURIComponent(`Họ tên: ${name}\nEmail: ${email}\n\nNội dung:\n${message}`)}`;
-          contactFormStatus.innerHTML = `<i class="fas fa-exclamation-triangle"></i> <div><strong>Không thể gửi tự động!</strong> Vui lòng kiểm tra lại kết nối mạng hoặc <a href="${mailtoFallback}" target="_blank">bấm vào đây để gửi trực tiếp qua Email</a> đến <strong>777thanhphong@gmail.com</strong>.</div>`;
+          contactFormStatus.innerHTML = `<i class="fas fa-exclamation-triangle" aria-hidden="true"></i> <div>Không thể gửi tự động. Bạn có thể <a href="${mailtoFallback}" style="text-decoration:underline;color:var(--ink);">bấm vào đây để gửi trực tiếp qua Email</a>.</div>`;
           contactFormStatus.style.display = "flex";
         }
       }
     });
   }
 
-  /* ── 9. FAQ Accordion ── */
-  document.querySelectorAll(".faq-question").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const item = btn.closest(".faq-item");
-      const isActive = item.classList.contains("active");
-
-      document.querySelectorAll(".faq-item").forEach((el) => {
-        el.classList.remove("active");
-        el.querySelector(".faq-question").setAttribute("aria-expanded", "false");
-      });
-
-      if (!isActive) {
-        item.classList.add("active");
-        btn.setAttribute("aria-expanded", "true");
-      }
-    });
-  });
-
-  /* ── 10. Scroll Reveal (IntersectionObserver with Progressive Transitions) ── */
-  const revealElements = document.querySelectorAll(".reveal");
-  if (revealElements.length > 0) {
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            // Use rAF for paint-aligned class toggle
-            requestAnimationFrame(() => {
-              entry.target.classList.add("visible");
-            });
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.08,
-        rootMargin: "0px 0px -40px 0px",
-      }
-    );
-    revealElements.forEach((el) => revealObserver.observe(el));
-  }
-
-  /* ── 11. Butter-Smooth Native Scroll for Anchor Links (Zero-Jitter) ── */
+  /* ── 10. Smooth Anchor Scroll with Navbar Offset ── */
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", function (e) {
       const href = this.getAttribute("href");
       if (!href || href === "#") return;
       const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        const navbarHeight = navbar ? navbar.offsetHeight + 18 : 80;
-        const targetY = href === "#top" ? 0 : target.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+      if (!target) return;
 
-        window.scrollTo({
-          top: targetY,
-          behavior: "smooth"
-        });
+      e.preventDefault();
+      const offset = navbar ? navbar.offsetHeight + 12 : 76;
+      const top = href === "#top" ? 0 : target.getBoundingClientRect().top + window.scrollY - offset;
 
-        if (href !== "#top") {
-          history.pushState(null, null, href);
-        }
+      window.scrollTo({
+        top,
+        behavior: prefersReducedMotion ? "auto" : "smooth"
+      });
+
+      if (href !== "#top") {
+        history.pushState(null, "", href);
       }
     });
   });
 
-  /* ── 12. Smart Video Decoder Culling & Lazy Stream Loading ── */
-  const videos = document.querySelectorAll("video");
-  if (videos.length > 0 && "IntersectionObserver" in window) {
-    const videoObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const video = entry.target;
-          if (entry.isIntersecting) {
-            if (video.getAttribute("data-src") && !video.src) {
-              video.src = video.getAttribute("data-src");
-              video.load();
-            }
-            const playPromise = video.play();
-            if (playPromise !== undefined) {
-              playPromise.catch(() => {});
-            }
-          } else {
-            video.pause();
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "80px" }
-    );
-    videos.forEach((video) => {
-      video.pause();
-      videoObserver.observe(video);
-    });
-  }
+  // Re-measure after fonts/images settle so sticky-stack thresholds are exact
+  window.addEventListener("load", () => {
+    measureLayout();
+    scheduleTick();
+  });
 });

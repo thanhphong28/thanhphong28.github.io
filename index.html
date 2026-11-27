@@ -5,741 +5,793 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio cá nhân của Nguyễn Thanh Phong - Frontend Developer tại TP.HCM">
+  <meta name="description" content="Portfolio của Nguyễn Thanh Phong — Frontend, Fullstack &amp; Systems Engineer tại TP. Hồ Chí Minh. ReactJS, Next.js 16, TypeScript, Supabase, Rust &amp; Kotlin.">
   <meta name="author" content="Nguyễn Thanh Phong">
-  <title>Thanh Phong — Frontend Developer</title>
-  <link rel="icon" type="image/x-icon" href="images/logofinal.jpg">
+  <meta property="og:title" content="Nguyễn Thanh Phong — Frontend &amp; Systems Engineer">
+  <meta property="og:description" content="Kiến tạo sản phẩm Web, Mobile và Desktop mượt ở 120Hz — nơi tư duy kiến trúc gặp thẩm mỹ thị giác.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/avatar-3d-cutout.webp">
+  <title>Nguyễn Thanh Phong — Breeze Boy Portfolio</title>
+  <link rel="icon" type="image/webp" href="images/breeze-sigil-icon.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://prod.spline.design" crossorigin>
-  <link rel="dns-prefetch" href="https://prod.spline.design">
-  <link rel="dns-prefetch" href="https://unpkg.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="css/font-awesome/css/all.min.css?ver=1.2.1" rel="stylesheet">
-  <link href="css/main.css?ver=9.4.0" rel="stylesheet">
-
-
-  <script>
-    (function () {
-      const origAttachShadow = Element.prototype.attachShadow;
-      Element.prototype.attachShadow = function (init) {
-        const shadowRoot = origAttachShadow.call(this, init);
-        if (this.tagName === 'SPLINE-VIEWER') {
-          const style = document.createElement('style');
-          style.textContent = '#logo, [id="logo"], a[href*="spline"], [class*="logo"], .spline-watermark { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; width: 0 !important; height: 0 !important; }';
-          shadowRoot.appendChild(style);
-        }
-        return shadowRoot;
-      };
-    })();
-  </script>
-  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.98/build/spline-viewer.js"></script>
+  <link href="css/main.css?ver=11.0.0" rel="stylesheet">
 </head>
 
 <body id="top">
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
 
-  <!-- ══════════════════════════════════════════
-         CINEMATIC INTRO PRELOADER ("Breeze Boy")
-         ══════════════════════════════════════════ -->
-  <div class="preloader-overlay" id="preloader" aria-label="Loading Experience">
-    <div class="preloader-content">
-      <div class="preloader-badge">
-        <span class="status-pulse"></span> PORTFOLIO 2026
-      </div>
-      <h1 class="preloader-title">
-        <span class="preloader-word">Breeze</span>
-        <span class="preloader-word preloader-accent">Boy</span>
-      </h1>
-      <div class="preloader-loader-track">
-        <div class="preloader-loader-fill"></div>
-      </div>
-      <p class="preloader-subtext">CHỜ ĐỢI ĐIỀU ĐẶC BIỆT...</p>
-    </div>
+  <!-- Top Scroll Progress Indicator (GPU transform scaleX) -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Static Subtle Film Grain Overlay (Zero GPU Cost) -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Persistent 3D Chrome Sigil Sculpture Stage (Zero WebGL, Pure GPU Transform) -->
+  <div class="sigil-stage" id="sigilStage" aria-hidden="true">
+    <img src="images/breeze-sigil.webp" alt="" class="sigil-3d" id="sigil3d" width="900" height="1100" decoding="async">
   </div>
 
   <!-- ══════════════════════════════════════════
-         GLOBAL PERSISTENT 3D STAGE & AMBIENT BACKDROP (HERO)
-         ══════════════════════════════════════════ -->
-  <div class="global-spline-stage" id="splineStage" aria-hidden="true">
-    <spline-viewer id="heroSpline" url="https://prod.spline.design/ZFkslSS32R6-l9hw/scene.splinecode"
-      loading-anim-type="none" hint="false"></spline-viewer>
-  </div>
-  <div class="global-ambient-canvas" aria-hidden="true"></div> <!-- ══════════════════════════════════════════
-         NAVBAR
-         ══════════════════════════════════════════ -->
-  <header class="navbar-glass" id="navbar">
-    <a class="nav-brand" href="#top">
-      <span class="nav-brand-dot"></span>
-      thanhphong.dev
-    </a>
-    <nav class="nav-center" aria-label="Điều hướng chính">
-      <a href="#experience">Kinh Nghiệm</a>
-      <a href="#personal-projects">Dự Án Cá Nhân</a>
-      <a href="#projects">Đồ Án</a>
-      <a href="#about">Giới Thiệu</a>
-      <a href="#contact">Liên Hệ</a>
-    </nav>
-    <div class="nav-right-actions">
-      <span class="nav-status-pill">
-        <span class="status-pulse"></span>
-        OPEN TO WORK
-      </span>
-      <a class="nav-resume" href="CV_Nguyen_Thanh_Phong.pdf" target="_blank">
-        <i class="fas fa-arrow-down"></i> CV
+       ARCHITECTURAL NAVBAR (SINGLE LINE, ZERO BLUR)
+       ══════════════════════════════════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a class="nav-brand" href="#top" aria-label="Trang chủ Nguyễn Thanh Phong">
+        <img src="images/breeze-sigil-icon.webp" alt="Breeze Boy Sigil" class="brand-sigil" width="28" height="28">
+        <span class="brand-handle">thanhphong.dev</span>
       </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#experience">Kinh nghiệm</a>
+        <a href="#personal-projects">Dự án</a>
+        <a href="#projects">Đồ án</a>
+        <a href="#about">Hồ sơ</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="nav-availability">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Sẵn sàng nhận việc</span>
+        </span>
+        <a class="btn-nav-cv" href="CV_Nguyen_Thanh_Phong.pdf" target="_blank" rel="noopener">
+          <span>Tải CV</span>
+          <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobileNav">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
-    <button class="nav-toggle" type="button" aria-label="Mở menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
   </header>
 
-  <!-- Mobile Nav -->
-  <div class="mobile-nav" id="mobileNav">
-    <a href="#experience">Kinh Nghiệm</a>
-    <a href="#personal-projects">Dự Án Cá Nhân</a>
-    <a href="#projects">Đồ Án</a>
-    <a href="#about">Giới Thiệu</a>
-    <a href="#contact">Liên Hệ</a>
-    <a href="CV_Nguyen_Thanh_Phong.pdf" target="_blank" style="font-weight: 700; color: var(--pop);">
-      <i class="fas fa-download"></i> Tải Resume PDF
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <div class="mobile-nav-links">
+      <a href="#experience"><span class="nav-idx">01</span> Kinh nghiệm làm việc</a>
+      <a href="#personal-projects"><span class="nav-idx">02</span> Dự án cá nhân</a>
+      <a href="#projects"><span class="nav-idx">03</span> Đồ án nổi bật</a>
+      <a href="#about"><span class="nav-idx">04</span> Hồ sơ &amp; Kỹ năng</a>
+      <a href="#contact"><span class="nav-idx">05</span> Kết nối &amp; FAQ</a>
+    </div>
+    <a class="btn-primary mobile-cv-btn" href="CV_Nguyen_Thanh_Phong.pdf" target="_blank" rel="noopener">
+      <span>Tải CV (PDF)</span>
+      <i class="far fa-file-pdf" aria-hidden="true"></i>
     </a>
   </div>
 
   <!-- ══════════════════════════════════════════
-         MAIN CONTENT OVERLAY (FROSTED GLASS)
-         ══════════════════════════════════════════ -->
-  <main class="site-content">
+       MAIN EDITORIAL CANVAS (z-index: 2 above 3D Sigil)
+       ══════════════════════════════════════════ -->
+  <main id="main-content">
 
-    <!-- ==================== HERO ==================== -->
+    <!-- ==================== 01. KINETIC HERO ==================== -->
     <section class="hero" id="home">
-      <div class="hero-vignette" aria-hidden="true"></div>
-
-      <div class="hero-container">
-        <div class="hero-left reveal">
-          <div class="hero-tagline-badge">
-            <i class="fas fa-terminal" style="color: var(--pop);"></i> FRONTEND SOFTWARE ENGINEER
-          </div>
-          <h1 class="hero-name">
-            <span class="hero-first">Thanh</span>
-            <span class="hero-last">Phong</span>
+      <div class="container hero-grid">
+        <div class="hero-copy hero-enter">
+          <p class="eyebrow">FRONTEND · FULLSTACK · SYSTEMS ENGINEER</p>
+          <h1 class="hero-headline">
+            <span class="hero-line-1" id="heroLine1">Nguyễn Thanh</span>
+            <span class="hero-line-2" id="heroLine2">Phong<span class="accent-dot">.</span></span>
           </h1>
-          <p class="hero-subtitle">
-            INTERACTIVE <span class="accent-dot">·</span> UI/UX <span class="accent-dot">·</span> FULLSTACK
+          <p class="hero-subtext">
+            Kiến tạo sản phẩm Web, Mobile và Desktop mượt ở 120Hz — nơi tư duy kiến trúc gặp thẩm mỹ thị giác.
           </p>
-          <p class="hero-bio">
-            Kiến tạo các <strong>ứng dụng Web hiệu năng cao</strong>, giải quyết bài toán nghiệp vụ phức tạp bằng kiến trúc Frontend chuẩn mực và trải nghiệm UI/UX không độ trễ.
-          </p>
-          <div class="hero-role">
-            <span class="role-text" id="roleText">DEVELOPER</span>
-            <div class="role-bar"></div>
-          </div>
-          <div class="hero-actions">
+          <div class="hero-ctas">
             <a class="btn-primary" href="#personal-projects">
-              <i class="fas fa-rocket"></i> Khám Phá Dự Án
+              <span>Xem tác phẩm</span>
+              <i class="fas fa-arrow-down" aria-hidden="true"></i>
             </a>
-            <a class="btn-outline" href="CV_Nguyen_Thanh_Phong.pdf" target="_blank">
-              <i class="far fa-file-pdf"></i> Tải Resume
+            <a class="btn-secondary" href="CV_Nguyen_Thanh_Phong.pdf" target="_blank" rel="noopener">
+              <i class="far fa-file-pdf" aria-hidden="true"></i>
+              <span>Tải CV (PDF)</span>
             </a>
           </div>
         </div>
 
-        <div class="hero-right reveal reveal-delay-2">
-          <div class="profile-card">
-            <div class="profile-tags-top">
-              <span class="tag tag-cyan">PROBLEM SOLVER</span>
-              <span class="tag tag-cyan">PRODUCT MINDED</span>
+        <aside class="hero-plate hero-enter hero-enter-delay" aria-label="Thông tin chân dung">
+          <div class="plate-frame">
+            <span class="crosshair ch-tl" aria-hidden="true">+</span>
+            <span class="crosshair ch-tr" aria-hidden="true">+</span>
+            <span class="crosshair ch-bl" aria-hidden="true">+</span>
+            <span class="crosshair ch-br" aria-hidden="true">+</span>
+
+            <div class="plate-image-box">
+              <img src="images/avatar-3d-cutout.webp" alt="Chân dung Nguyễn Thanh Phong" width="380" height="460" fetchpriority="high" decoding="async">
+              <span class="plate-tag">BREEZE // 026</span>
             </div>
-            <div class="profile-image-wrap">
-              <img src="images/avatar1.webp" alt="Nguyễn Thanh Phong" class="profile-img" width="250" height="310"
-                fetchpriority="high" decoding="async">
-              <div class="profile-badge">
-                <i class="fas fa-code"></i> BUILDER
+
+            <div class="plate-meta">
+              <div class="plate-telemetry">
+                <span class="telemetry-city">TP. HỒ CHÍ MINH · GMT+7</span>
+                <span class="telemetry-clock" id="localClock">--:--:--</span>
+              </div>
+              <div class="plate-socials" aria-label="Liên kết mạng xã hội">
+                <a href="mailto:777thanhphong@gmail.com" aria-label="Email"><i class="far fa-envelope"></i></a>
+                <a href="https://github.com/thanhphong28" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.facebook.com/breezeboy281/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/breezeboy.777" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/channel/UCfE5dCYT9qLvIP8dM07bSCw" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
               </div>
             </div>
-            <div class="profile-tags-bottom">
-              <span class="tag tag-orange">SOFTWARE ENGINEER</span>
-              <span class="tag tag-orange">FRONTEND</span>
-            </div>
-            <div class="profile-socials">
-              <a href="mailto:777thanhphong@gmail.com" aria-label="Email"><i class="far fa-envelope"></i></a>
-              <a href="https://github.com/thanhphong28" target="_blank" rel="noopener" aria-label="Github"><i
-                  class="fab fa-github"></i></a>
-              <a href="https://www.facebook.com/breezeboy281/" target="_blank" rel="noopener" aria-label="Facebook"><i
-                  class="fab fa-facebook-f"></i></a>
-              <a href="https://www.instagram.com/breezeboy.777" target="_blank" rel="noopener" aria-label="Instagram"><i
-                  class="fab fa-instagram"></i></a>
-              <a href="https://www.youtube.com/channel/UCfE5dCYT9qLvIP8dM07bSCw" target="_blank" rel="noopener"
-                aria-label="Youtube"><i class="fab fa-youtube"></i></a>
-            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Single Page Marquee Strip -->
+      <div class="hero-marquee" aria-label="Điểm nhấn chuyên môn">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>315 MEDICAL · EMR HỆ THỐNG PHÒNG KHÁM</span>
+            <span class="m-sep">/</span>
+            <span>BREEZEOS · RUST ~15 MB RAM</span>
+            <span class="m-sep">/</span>
+            <span>BREEZEISLAND · KOTLIN 120HZ</span>
+            <span class="m-sep">/</span>
+            <span>CHÂU LINH ERP · NEXT.JS 16 + SUPABASE</span>
+            <span class="m-sep">/</span>
+            <span>TFC-BOXING SAAS · -80% THAO TÁC THỦ CÔNG</span>
+            <span class="m-sep">/</span>
+            <span>ĐẠI HỌC SÀI GÒN · KỸ SƯ CNTT</span>
+            <span class="m-sep">/</span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span>315 MEDICAL · EMR HỆ THỐNG PHÒNG KHÁM</span>
+            <span class="m-sep">/</span>
+            <span>BREEZEOS · RUST ~15 MB RAM</span>
+            <span class="m-sep">/</span>
+            <span>BREEZEISLAND · KOTLIN 120HZ</span>
+            <span class="m-sep">/</span>
+            <span>CHÂU LINH ERP · NEXT.JS 16 + SUPABASE</span>
+            <span class="m-sep">/</span>
+            <span>TFC-BOXING SAAS · -80% THAO TÁC THỦ CÔNG</span>
+            <span class="m-sep">/</span>
+            <span>ĐẠI HỌC SÀI GÒN · KỸ SƯ CNTT</span>
+            <span class="m-sep">/</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== EXPERIENCE ==================== -->
-    <section class="section-wrapper" id="experience">
+    <!-- ==================== 02. KINH NGHIỆM LÀM VIỆC (SCROLL-ILLUMINATED SPINE) ==================== -->
+    <section class="section-band" id="experience">
       <div class="container">
-        <div class="section-header reveal">
-          <p class="section-label">TRACK RECORD</p>
-          <h2 class="section-title">Kinh Nghiệm & Học Vấn</h2>
-          <p class="section-desc">Hành trình tích lũy chuyên môn và giải quyết các bài toán sản phẩm thực tế.</p>
+        <div class="section-top reveal reveal-3d">
+          <span class="section-index">01</span>
+          <h2 class="section-heading">Kinh nghiệm làm việc</h2>
+          <p class="section-lead">
+            Hành trình triển khai thực tế từ hỗ trợ vận hành nền tảng EdTech, dẫn dắt nhóm phát triển hệ thống cấp Sở đến tối ưu sản phẩm y tế chuyên sâu.
+          </p>
         </div>
 
-        <div class="exp-timeline-container">
-          <!-- Work Column -->
-          <div class="timeline-column">
-            <div class="spotlight-card timeline-card reveal">
-              <div class="timeline-badge-row">
-                <span class="timeline-period">03/2026 — HIỆN TẠI</span>
-                <span class="timeline-active-tag"><span class="status-pulse"></span> CURRENT</span>
-              </div>
-              <h3 class="timeline-role">Frontend Developer</h3>
-              <p class="timeline-org">315 Medical</p>
-              <p class="timeline-desc">
-                Đảm bảo tính ổn định và bảo trì liên tục cho hệ thống EMR của chuỗi gần 200 phòng khám. Trực tiếp tham gia thiết kế kiến trúc và phát triển các module nghiệp vụ lớn, tối ưu hóa luồng dữ liệu phục vụ hàng ngàn lượt tương tác mỗi ngày.
-              </p>
-              <div class="project-tech-pills">
-                <span>ReactJS</span><span>API Integration</span><span>Healthcare UI</span>
-              </div>
-            </div>
-
-            <div class="spotlight-card timeline-card reveal reveal-delay-1">
-              <div class="timeline-badge-row">
-                <span class="timeline-period">2025</span>
-                <span style="font-family: var(--mono); font-size: 10.5px; color: var(--text-muted);">INTERNSHIP</span>
-              </div>
-              <h3 class="timeline-role">Frontend Developer Intern & Team Lead</h3>
-              <p class="timeline-org">VNA Group</p>
-              <p class="timeline-desc">
-                Trưởng nhóm 5 kỹ sư phát triển Hệ thống Quản lý An toàn Vệ sinh Lao động cấp Sở. Trực tiếp tham gia phát triển các module cốt lõi, thiết lập chuẩn Coding Convention và Code Review khắt khe nhằm đảm bảo chất lượng bàn giao.
-              </p>
-              <div class="project-tech-pills">
-                <span>Next.js</span><span>NestJS</span><span>Team Leadership</span>
-              </div>
-            </div>
-
-            <div class="spotlight-card timeline-card reveal reveal-delay-2">
-              <div class="timeline-badge-row">
-                <span class="timeline-period">2025</span>
-                <span style="font-family: var(--mono); font-size: 10.5px; color: var(--text-muted);">TECH SUPPORT</span>
-              </div>
-              <h3 class="timeline-role">Nhân Viên Kỹ Thuật Hệ Thống</h3>
-              <p class="timeline-org">K12Online Viettel</p>
-              <p class="timeline-desc">
-                Đảm nhiệm vai trò triển khai và hỗ trợ vận hành nền tảng EdTech. Trực tiếp cấu hình hệ thống qua Admin Dashboard, xử lý sự cố kỹ thuật cho mạng lưới giáo viên và đảm bảo quá trình đưa nền tảng vào các trường học diễn ra thông suốt.
-              </p>
-            </div>
+        <div class="timeline-spine-wrap" id="experienceTimeline">
+          <div class="timeline-spine-track" aria-hidden="true">
+            <div class="timeline-spine-fill" id="expSpineFill"></div>
           </div>
 
-          <!-- Education & Certificate Column -->
-          <div class="timeline-column">
-            <div class="spotlight-card timeline-card reveal">
-              <div class="timeline-badge-row">
-                <span class="timeline-period">2021 — 2026</span>
-                <span
-                  style="font-family: var(--mono); font-size: 10.5px; color: var(--pop); font-weight: 700;">DEGREE</span>
+          <div class="timeline-nodes">
+            <article class="exp-node is-lit reveal reveal-3d">
+              <span class="exp-dot" aria-hidden="true"></span>
+              <div class="exp-period">
+                <span class="period-date">03/2026 — Hiện tại</span>
+                <span class="status-badge">Đang công tác</span>
               </div>
-              <h3 class="timeline-role">Kỹ Sư Công Nghệ Thông Tin</h3>
-              <p class="timeline-org">Đại học Sài Gòn (SGU)</p>
-              <p class="timeline-desc">
-                Chương trình Kỹ sư 5 năm chuyên sâu ngành Kỹ thuật Phần mềm. Được trui rèn tư duy logic khắt khe qua nền tảng Kỹ thuật Phần mềm chuyên sâu (DSA, OOP, Design Patterns). Tốt nghiệp với năng lực cốt lõi: độc lập phân tích bài toán nghiệp vụ, thiết kế kiến trúc hệ thống bài bản và khả năng tự làm chủ công nghệ mới.
-              </p>
-            </div>
-
-            <div class="spotlight-card timeline-card reveal reveal-delay-1">
-              <div class="timeline-badge-row">
-                <span class="timeline-period">01/2026</span>
-                <span
-                  style="font-family: var(--mono); font-size: 10.5px; color: var(--emerald); font-weight: 700;">CERTIFIED</span>
-              </div>
-              <h3 class="timeline-role">Chứng Chỉ TOEIC 515</h3>
-              <p class="timeline-org">IIG Vietnam</p>
-              <p class="timeline-desc">
-                Chứng chỉ năng lực tiếng Anh nghe và đọc, đáp ứng tốt khả năng đọc tài liệu chuyên ngành, trao đổi kỹ
-                thuật và làm việc trong môi trường đa quốc gia.
-              </p>
-            </div>
-            <div class="spotlight-card timeline-card reveal reveal-delay-1">
-              <div class="timeline-badge-row">
-                <span class="timeline-period">01/2026</span>
-                <span
-                  style="font-family: var(--mono); font-size: 10.5px; color: var(--emerald); font-weight: 700;">CERTIFIED</span>
-              </div>
-              <h3 class="timeline-role">Chứng Chỉ Coursera</h3>
-              <p class="timeline-org">Google UX Design</p>
-              <p class="timeline-org">Google AI Essentials</p>
-
-              <p class="timeline-desc">
-                Hiểu rõ hành vi người dùng để thiết kế Frontend tối ưu nhất. Kết hợp Ai để đẩy nhanh quá trình thực hiện
-                sản phẩm.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    
-    <!-- ==================== PERSONAL PROJECTS ==================== -->
-    <section class="section-wrapper" id="personal-projects">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="section-label">REAL-WORLD APPLICATIONS</p>
-          <h2 class="section-title">Dự Án Cá Nhân Nổi Bật</h2>
-          <p class="section-desc">Các sản phẩm SaaS và ứng dụng thực tế được phát triển độc lập với kiến trúc hiện đại, tập trung vào giải quyết vấn đề của người dùng.</p>
-        </div>
-
-        <div class="projects-bento">
-          <!-- Personal Project 1 -->
-          <article class="spotlight-card project-card reveal">
-            <div class="project-top-row">
-              <span class="project-tag-pill">SaaS PLATFORM</span>
-              <span class="project-year">2026</span>
-            </div>
-            <h3 class="project-title">TFC-Boxing Studio Management</h3>
-            <p class="project-desc">
-              Kiến trúc SaaS quản lý phòng tập toàn diện. Giải quyết triệt để bài toán vận hành bằng Command Center, luồng thanh toán chặt chẽ và điểm danh QR Mobile-first, giúp doanh nghiệp cắt giảm 80% thời gian quản lý thủ công.
-            </p>
-            <div class="project-browser-frame">
-              <div class="browser-header">
-                <span class="browser-dot"></span>
-                <span class="browser-dot"></span>
-                <span class="browser-dot"></span>
-                <span class="browser-url-bar">tfc-boxing.studio</span>
-              </div>
-              <div style="aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.02);">
-                <img src="images/tfc-boxing.png" alt="TFC Boxing Studio" style="width: 140px; height: 140px; object-fit: contain; border-radius: 24px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);" onerror="this.src='images/pro1.webp'" />
-              </div>
-            </div>
-            <div class="project-footer">
-              <div class="project-tech-pills">
-                <span>React 18</span>
-                <span>TypeScript</span>
-                <span>Supabase</span>
-                <span>Tailwind + shadcn</span>
-                <span>TanStack Query</span>
-              </div>
-              <a class="project-action-link" href="#" target="_blank" rel="noopener" style="pointer-events: none; opacity: 0.5;">
-                Private Source <i class="fas fa-lock"></i>
-              </a>
-            </div>
-          </article>
-
-          <!-- Personal Project 2 -->
-          <article class="spotlight-card project-card reveal reveal-delay-1">
-            <div class="project-top-row">
-              <span class="project-tag-pill">WEB APPLICATION</span>
-              <span class="project-year">2026</span>
-            </div>
-            <h3 class="project-title">Couple Schedule & Master Plan</h3>
-            <p class="project-desc">
-              Web App quản lý lịch trình theo thời gian thực (Real-time Sync). Xử lý mượt mà trạng thái Client-Server, tối ưu hóa bundle size với Vite và kiến tạo trải nghiệm người dùng như một ứng dụng Native thực thụ.
-            </p>
-            <div class="project-browser-frame">
-              <div class="browser-header">
-                <span class="browser-dot"></span>
-                <span class="browser-dot"></span>
-                <span class="browser-dot"></span>
-                <span class="browser-url-bar">schedule-couple.vercel.app</span>
-              </div>
-              <div style="aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.02);">
-                <img src="images/couple-schedule.png" alt="Couple Schedule" style="width: 140px; height: 140px; object-fit: contain; border-radius: 28px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);" onerror="this.src='images/pro2.webp'" />
-              </div>
-            </div>
-            <div class="project-footer">
-              <div class="project-tech-pills">
-                <span>React 19</span>
-                <span>Vite</span>
-                <span>Supabase</span>
-                <span>Tailwind CSS</span>
-              </div>
-              <a class="project-action-link" href="https://schedule-couple.vercel.app/" target="_blank" rel="noopener">
-                Live Demo <i class="fas fa-external-link-alt"></i>
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-<!-- ==================== PROJECTS ==================== -->
-    <section class="section-wrapper" id="projects">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="section-label">SELECTED WORKS</p>
-          <h2 class="section-title">Đồ Án Nổi Bật</h2>
-          <p class="section-desc">Các sản phẩm web được xây dựng với sự tỉ mỉ từ kiến trúc mã nguồn tới từng pixel giao
-            diện.</p>
-        </div>
-
-        <div class="projects-bento">
-          <!-- Project 1 -->
-          <article class="spotlight-card project-card reveal">
-            <div class="project-top-row">
-              <span class="project-tag-pill">FULLSTACK ARCHITECTURE</span>
-              <span class="project-year">2025</span>
-            </div>
-            <h3 class="project-title">Cinema Booking Platform</h3>
-            <p class="project-desc">
-              Hệ thống quản lý cụm rạp phức tạp với cơ chế khóa ghế Concurrent (chống trùng vé). Thiết kế Database chuẩn hóa và API phân quyền bảo mật cao cho hàng loạt vai trò quản trị.
-            </p>
-            <div class="project-browser-frame">
-              <div class="browser-header">
-                <span class="browser-dot"></span>
-                <span class="browser-dot"></span>
-                <span class="browser-dot"></span>
-                <span class="browser-url-bar">https://cinema-booking.local/booking</span>
-              </div>
-              <video poster="images/pro4.webp" src="images/pro4.mp4" muted loop playsinline preload="none"></video>
-            </div>
-            <div class="project-footer">
-              <div class="project-tech-pills">
-                <span>.NET Core</span>
-                <span>C#</span>
-                <span>Bootstrap 5</span>
-                <span>SQL Server</span>
-              </div>
-              <a class="project-action-link" href="https://github.com/thanhphong28/Website-Cinema-Booking/tree/main"
-                target="_blank" rel="noopener">
-                Source Code <i class="fas fa-arrow-right"></i>
-              </a>
-            </div>
-          </article>
-
-          <!-- Project 2 -->
-          <article class="spotlight-card project-card reveal reveal-delay-1">
-            <div class="project-top-row">
-              <span class="project-tag-pill">E-COMMERCE UI</span>
-              <span class="project-year">2025</span>
-            </div>
-            <h3 class="project-title">Apple Store Minimalist</h3>
-            <p class="project-desc">
-              E-commerce Platform tập trung vào tỷ lệ chuyển đổi (Conversion Rate). Tối ưu hóa luồng Checkout không độ trễ, quản lý State giỏ hàng phức tạp và bảng điều khiển Inventory trực quan.
-            </p>
-            <div class="project-browser-frame">
-              <div class="browser-header">
-                <span class="browser-dot"></span>
-                <span class="browser-dot"></span>
-                <span class="browser-dot"></span>
-                <span class="browser-url-bar">apple-store.demo</span>
-              </div>
-              <video poster="images/pro2.webp" src="images/pro2.mp4" muted loop playsinline preload="none"></video>
-            </div>
-            <div class="project-footer">
-              <div class="project-tech-pills">
-                <span>PHP</span>
-                <span>HTML5</span>
-                <span>CSS3</span>
-                <span>JavaScript</span>
-              </div>
-              <a class="project-action-link" href="https://github.com/thanhphong28/Website-Apple-Store/tree/main"
-                target="_blank" rel="noopener">
-                GitHub <i class="fas fa-arrow-right"></i>
-              </a>
-            </div>
-          </article>
-
-          <!-- Project 3 -->
-          <article class="spotlight-card project-card reveal reveal-delay-2">
-            <div class="project-top-row">
-              <span class="project-tag-pill">HEALTHCARE SYSTEM</span>
-              <span class="project-year">2024</span>
-            </div>
-            <h3 class="project-title">Medical Health Records</h3>
-            <p class="project-desc">
-              Kiến trúc phần mềm y tế (HIS) đáp ứng chuẩn bảo mật dữ liệu. Xử lý logic phân quyền RBAC 3 cấp độ, đảm bảo khả năng truy xuất hồ sơ bệnh án khối lượng lớn với độ trễ thấp.
-            </p>
-            <div class="project-browser-frame">
-              <div class="browser-header">
-                <span class="browser-dot"></span>
-                <span class="browser-dot"></span>
-                <span class="browser-dot"></span>
-                <span class="browser-url-bar">health-records.internal</span>
-              </div>
-              <video poster="images/pro3.webp" src="images/pro3.mp4" muted loop playsinline preload="none"></video>
-            </div>
-            <div class="project-footer">
-              <div class="project-tech-pills">
-                <span>Java</span>
-                <span>MySQL</span>
-                <span>REST API</span>
-                <span>Frontend</span>
-              </div>
-              <a class="project-action-link" href="https://github.com/thanhphong28/Web_Quan_Ly_Ho_So_Y_Te/tree/main"
-                target="_blank" rel="noopener">
-                GitHub <i class="fas fa-arrow-right"></i>
-              </a>
-            </div>
-          </article>
-
-          <!-- Project 4 -->
-          <article class="spotlight-card project-card reveal reveal-delay-3">
-            <div class="project-top-row">
-              <span class="project-tag-pill">BRAND CLONE & INTERACTION</span>
-              <span class="project-year">2024</span>
-            </div>
-            <h3 class="project-title">Shoe Store & Brand Concept</h3>
-            <p class="project-desc">
-              Thực nghiệm kỹ thuật Micro-interactions & Scroll-driven Animations nhằm tạo ra trải nghiệm mua sắm Immersive. Codebase thuần (Vanilla) minh chứng khả năng kiểm soát DOM ở mức độ sâu.
-            </p>
-            <div class="project-browser-frame">
-              <div class="browser-header">
-                <span class="browser-dot"></span>
-                <span class="browser-dot"></span>
-                <span class="browser-dot"></span>
-                <span class="browser-url-bar">thanhphong28.github.io/shopbelieve</span>
-              </div>
-              <video poster="images/pro1.webp" src="images/pro1.mp4" muted loop playsinline preload="none"></video>
-            </div>
-            <div class="project-footer">
-              <div class="project-tech-pills">
-                <span>HTML5</span>
-                <span>CSS3 Grid</span>
-                <span>JavaScript ES6+</span>
-              </div>
-              <a class="project-action-link" href="https://thanhphong28.github.io/shopbelieve/index.html"
-                target="_blank" rel="noopener">
-                Live Demo <i class="fas fa-external-link-alt"></i>
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== ABOUT ==================== -->
-    <section class="section-wrapper" id="about">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="section-label">PROFILE & CAPABILITIES</p>
-          <h2 class="section-title">Hồ Sơ & Kỹ Năng</h2>
-          <p class="section-desc">Cấu trúc năng lực chuyên môn và triết lý làm việc trong môi trường phát triển sản phẩm
-            thực tế.</p>
-        </div>
-
-        <div class="about-bento">
-          <!-- Bento 1: Live Status -->
-          <div class="spotlight-card bento-telemetry reveal">
-            <div class="telemetry-header">
-              <span class="nav-status-pill">
-                <span class="status-pulse"></span>
-                LIVE STATUS
-              </span>
-              <span style="font-family: var(--mono); font-size: 11px; color: var(--pop); font-weight: 700;">VN /
-                SGN</span>
-            </div>
-            <div class="telemetry-clock-wrap">
-              <div class="telemetry-time" id="localClock">--:--:--</div>
-              <p class="telemetry-location">
-                <i class="fas fa-map-pin" style="color: var(--pop);"></i> TP. Hồ Chí Minh (GMT+7)
-              </p>
-            </div>
-          </div>
-
-          <!-- Bento 2: Code Terminal & Mindset -->
-          <div class="spotlight-card bento-terminal reveal reveal-delay-1">
-            <div class="terminal-header">
-              <span class="terminal-dot"></span>
-              <span>developer_profile.ts</span>
-            </div>
-            <p class="terminal-bio-text">
-              Là một Frontend Software Engineer xuất thân từ Kỹ thuật Phần mềm (SGU), tôi không chỉ "vẽ" giao diện. Tôi kiến trúc các hệ thống Web phía Client với sự khắt khe về <strong>Clean Code, State Management và Web Performance</strong>. Mục tiêu của tôi là biến các bài toán Business phức tạp thành những trải nghiệm người dùng mượt mà, không độ trễ.
-            </p>
-            <div class="terminal-code-box">
-              <span class="code-comment">// Developer Core Mindset</span><br>
-              <span class="code-keyword">const</span> <span class="code-prop">dev</span> = {<br>
-              &nbsp;&nbsp;core: <span class="code-str">"Frontend Architecture & Modern UI"</span>,<br>
-              &nbsp;&nbsp;focus: [<span class="code-str">"ReactJS"</span>, <span class="code-str">"Next.js"</span>,
-              <span class="code-str">"Smooth Motion"</span>],<br>
-              &nbsp;&nbsp;mindset: <span class="code-str">"Pixel-perfect + High Performance"</span><br>
-              };
-            </div>
-          </div>
-
-          <!-- Bento 3: Skills Matrix -->
-          <div class="spotlight-card bento-skills reveal reveal-delay-2">
-            <div class="telemetry-header">
-              <span
-                style="font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--pop); letter-spacing: 1px;">
-                <i class="fas fa-layer-group"></i> TECH MATRIX
-              </span>
-            </div>
-            <div class="skills-category-grid">
-              <div class="skill-category-box">
-                <h4><i class="fab fa-react"></i> Frontend Core</h4>
-                <div class="skill-badges">
+              <div class="exp-content">
+                <h3 class="exp-role">Frontend Developer <span class="exp-org">· Công ty Cổ phần Y tế 315</span></h3>
+                <ul class="exp-bullets">
+                  <li>Phát triển và bảo trì các module lõi của hệ thống quản lý phòng khám EMR phục vụ vận hành chuỗi cơ sở y tế (React, TypeScript).</li>
+                  <li>Xây dựng luồng xử lý dữ liệu và tích hợp RESTful API, đảm bảo tính ổn định và phản hồi mượt mà trong môi trường thực tế.</li>
+                  <li>Ứng dụng AI-assisted coding và tối ưu UI/UX giúp tăng tốc độ viết code, hoàn thành các đầu việc vượt tiến độ.</li>
+                </ul>
+                <div class="pill-row">
                   <span>ReactJS</span>
-                  <span>NextJS</span>
-                  <span>JavaScript (ES6+)</span>
-                  <span>HTML5 / CSS3</span>
-                  <span>Bootstrap</span>
-                  <span>Tailwind</span>
-                </div>
-              </div>
-              <div class="skill-category-box">
-                <h4><i class="fas fa-server"></i> Backend & Data</h4>
-                <div class="skill-badges">
-                  <span>.NET / C#</span>
-                  <span>NestJS</span>
-                  <span>PHP</span>
-                  <span>Java</span>
+                  <span>TypeScript</span>
                   <span>RESTful API</span>
-                  <span>MySQL / SQL Server</span>
-                  <span>Git / GitHub</span>
-                  <span>Postman</span>
+                  <span>Healthcare EMR</span>
                 </div>
               </div>
-              <div class="skill-category-box">
-                <h4><i class="fas fa-paint-brush"></i> Design & Tools</h4>
-                <div class="skill-badges">
-                  <span>Figma</span>
-                  <span>Photoshop</span>
-                  <span>Premiere Pro</span>
-                </div>
-              </div>
-            </div>
-          </div>
+            </article>
 
-          <!-- Bento 4: Philosophy -->
-          <div class="spotlight-card bento-philosophy reveal reveal-delay-3">
-            <p class="philosophy-quote">
-              "Product-Minded Engineer: Code tạo ra giá trị doanh nghiệp."
-            </p>
-            <p class="philosophy-sub">
-              Tư duy phát triển sản phẩm thực tế: Viết code không chỉ để chạy đúng yêu cầu, mà phải dễ bảo trì, dễ mở rộng quy mô và trực tiếp đóng góp vào thành công của Product.
-            </p>
+            <article class="exp-node reveal reveal-3d">
+              <span class="exp-dot" aria-hidden="true"></span>
+              <div class="exp-period">
+                <span class="period-date">09/2025 — 11/2025</span>
+                <span class="period-tag">Internship · Team Lead</span>
+              </div>
+              <div class="exp-content">
+                <h3 class="exp-role">Frontend Developer Intern &amp; Team Lead <span class="exp-org">· VNA Group</span></h3>
+                <ul class="exp-bullets">
+                  <li>Điều phối nhóm 5 thành viên phát triển Hệ thống Quản lý An toàn Vệ sinh Lao động cấp Sở (Next.js, NestJS), phân chia công việc và theo dõi tiến độ.</li>
+                  <li>Thiết lập chuẩn Coding Convention, chuyển đổi bản vẽ thiết kế (mockup) thành giao diện web hoàn chỉnh và tích hợp hệ thống API.</li>
+                  <li>Hỗ trợ review code và gỡ lỗi (debug) các chức năng logic phức tạp nhằm đảm bảo chất lượng bàn giao.</li>
+                </ul>
+                <div class="pill-row">
+                  <span>Next.js</span>
+                  <span>NestJS</span>
+                  <span>Team Leadership</span>
+                  <span>Code Review</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="exp-node reveal reveal-3d">
+              <span class="exp-dot" aria-hidden="true"></span>
+              <div class="exp-period">
+                <span class="period-date">04/2025 — 05/2025</span>
+                <span class="period-tag">Tech Support</span>
+              </div>
+              <div class="exp-content">
+                <h3 class="exp-role">Nhân viên Kỹ thuật Hệ thống <span class="exp-org">· K12Online Viettel</span></h3>
+                <ul class="exp-bullets">
+                  <li>Triển khai, cấu hình nền tảng EdTech qua Admin Dashboard và đào tạo, hỗ trợ kỹ thuật trực tiếp cho giáo viên, học sinh tại các điểm trường.</li>
+                </ul>
+                <div class="pill-row">
+                  <span>EdTech Operations</span>
+                  <span>Admin Dashboard</span>
+                  <span>Technical Support</span>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== CONTACT & FAQ ==================== -->
-    <section class="section-wrapper" id="contact">
+    <!-- ==================== 03. DỰ ÁN CÁ NHÂN TIÊU BIỂU (3D STICKY-STACKING EXHIBITION DECK) ==================== -->
+    <section class="section-band" id="personal-projects">
       <div class="container">
-        <div class="section-header reveal">
-          <p class="section-label">GET IN TOUCH</p>
-          <h2 class="section-title">Kết Nối & Hợp Tác</h2>
-          <p class="section-desc">Tôi luôn sẵn sàng đón nhận những cơ hội hợp tác mới, dự án freelance hoặc vị trí phát
-            triển chính thức.</p>
+        <div class="section-top reveal reveal-3d">
+          <span class="section-index">02</span>
+          <h2 class="section-heading">Dự án cá nhân tiêu biểu</h2>
+          <p class="section-lead">
+            Cuộn để trải nghiệm từng tác phẩm xếp lớp 3D — từ hệ điều hành desktop viết bằng Rust, Dynamic Island 120Hz trên Android đến nền tảng Fullstack &amp; SaaS.
+          </p>
         </div>
 
-        <div class="contact-bento-grid">
-          <!-- Form -->
-          <div class="spotlight-card contact-card-main reveal">
-            <h3
-              style="font-size: 20px; font-weight: 700; margin-bottom: 24px; display: flex; align-items: center; gap: 8px;">
-              <i class="far fa-paper-plane" style="color: var(--pop);"></i> Gửi Tin Nhắn
-            </h3>
-            <form id="contactForm" action="https://formsubmit.co/777thanhphong@gmail.com" method="POST">
-              <!-- FormSubmit Configuration -->
-              <input type="hidden" name="_captcha" value="false">
-              <input type="hidden" name="_template" value="table">
-              <input type="hidden" name="_subject" value="[Portfolio] Tin nhắn liên hệ mới">
-              
-              <div class="form-group-bento">
-                <label for="contactName">HỌ VÀ TÊN</label>
-                <input type="text" id="contactName" name="name" placeholder="Nguyễn Văn A" required autocomplete="name">
+        <div class="stack-deck" id="projectDeck">
+          <!-- Card 01: BreezeOS-win -->
+          <article class="stack-card" style="--stack-i: 0;">
+            <span class="stack-watermark" aria-hidden="true">01</span>
+            <div class="stack-card-inner">
+              <div class="stack-media">
+                <img src="images/breezeos.webp" alt="BreezeOS Modern Glass Desktop cho Windows 11" width="1200" height="675" loading="lazy" decoding="async">
               </div>
-              <div class="form-group-bento">
-                <label for="contactEmail">ĐỊA CHỈ EMAIL</label>
-                <input type="email" id="contactEmail" name="email" placeholder="example@domain.com" required autocomplete="email">
+              <div class="stack-body">
+                <div class="stack-meta">
+                  <span class="stack-cat">01 / NATIVE SYSTEMS</span>
+                  <span class="stack-year">2026</span>
+                </div>
+                <h3 class="stack-title">BreezeOS — Modern Glass Desktop for Windows 11</h3>
+                <span class="stack-highlight">Rust Pure Native · ~15 MB RAM</span>
+                <p class="stack-desc">
+                  Môi trường Desktop Glass thế hệ mới viết hoàn toàn bằng Rust (không Electron, không WebView), tiêu thụ chỉ <strong>~15 MB RAM</strong> khi chạy nền. Tích hợp Deck phóng đại ứng dụng, Visor (Dynamic Notch hiển thị nhạc/lyrics, Focus Timer, Quick Actions kéo-thả nén ảnh/ZIP), Rail menu đa màn hình, Quick Search &amp; OTA tự cập nhật.
+                </p>
+                <div class="pill-row">
+                  <span>Rust</span>
+                  <span>Win32 API</span>
+                  <span>DirectComposition</span>
+                  <span>Multi-Monitor</span>
+                  <span>OTA Self-Update</span>
+                </div>
+                <div class="stack-actions">
+                  <a class="link-arrow" href="https://github.com/thanhphong28/BreezeOS-win" target="_blank" rel="noopener">
+                    <span>Xem mã nguồn trên GitHub</span>
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
               </div>
-              <div class="form-group-bento">
-                <label for="contactMessage">NỘI DUNG TRAO ĐỔI</label>
-                <textarea id="contactMessage" name="message" rows="4"
-                  placeholder="Bạn muốn thảo luận về dự án hay cơ hội nghề nghiệp nào?" required></textarea>
-              </div>
+            </div>
+          </article>
 
-              <!-- Status Feedback Message -->
-              <div id="contactFormStatus" class="form-status-msg" style="display: none;" role="alert"></div>
+          <!-- Card 02: BreezeIsland -->
+          <article class="stack-card" style="--stack-i: 1;">
+            <span class="stack-watermark" aria-hidden="true">02</span>
+            <div class="stack-card-inner">
+              <div class="stack-media">
+                <img src="images/breezeisland.webp" alt="BreezeIsland Dynamic Island cho Android" width="1100" height="688" loading="lazy" decoding="async">
+              </div>
+              <div class="stack-body">
+                <div class="stack-meta">
+                  <span class="stack-cat">02 / MOBILE SYSTEMS</span>
+                  <span class="stack-year">2026</span>
+                </div>
+                <h3 class="stack-title">BreezeIsland — Dynamic Island Android</h3>
+                <span class="stack-highlight">120Hz Spring Physics · Zero Root</span>
+                <p class="stack-desc">
+                  Hệ thống Live Activity &amp; Liquid Glass Sound Island thuần Native tối ưu cho Samsung Galaxy Z Flip 5 (One UI 9). Chuyển động <strong>120Hz</strong> bằng thuật toán vật lý lò xo (Closed-Form Damped Spring), Zero Root &amp; Zero Accessibility (tương thích 100% app ngân hàng, VNeID), hỗ trợ song ngữ Việt–Anh &amp; OTA tự cập nhật.
+                </p>
+                <div class="pill-row">
+                  <span>Kotlin</span>
+                  <span>Android SDK</span>
+                  <span>Spring Physics 120Hz</span>
+                  <span>Zero Root</span>
+                  <span>OTA Updater</span>
+                </div>
+                <div class="stack-actions">
+                  <a class="link-arrow" href="https://github.com/thanhphong28/BreezeIsland" target="_blank" rel="noopener">
+                    <span>Xem mã nguồn trên GitHub</span>
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
 
-              <button type="submit" id="contactSubmitBtn" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">
-                <i class="fas fa-paper-plane"></i> <span>Gửi Tin Nhắn Trực Tiếp</span>
-              </button>
-            </form>
+          <!-- Card 03: Nhà Hàng Tiệc Cưới Châu Linh -->
+          <article class="stack-card" style="--stack-i: 2;">
+            <span class="stack-watermark" aria-hidden="true">03</span>
+            <div class="stack-card-inner">
+              <div class="stack-media">
+                <img src="images/chaulinh.webp" alt="Website và Admin ERP Nhà Hàng Tiệc Cưới Châu Linh" width="1100" height="688" loading="lazy" decoding="async">
+              </div>
+              <div class="stack-body">
+                <div class="stack-meta">
+                  <span class="stack-cat">03 / FULLSTACK WEB &amp; ERP</span>
+                  <span class="stack-year">2026</span>
+                </div>
+                <h3 class="stack-title">Nhà Hàng Tiệc Cưới Châu Linh</h3>
+                <span class="stack-highlight">SEO/JSON-LD · Full Admin ERP</span>
+                <p class="stack-desc">
+                  Nền tảng web thương mại tối ưu SEO/JSON-LD, đặt tiệc trực tuyến mượt mà kết hợp hệ thống Admin ERP quản trị vận hành toàn diện: lịch sảnh tiệc, báo giá tự động, hợp đồng, thu chi (Recharts), thực đơn &amp; CMS cập nhật nội dung realtime.
+                </p>
+                <div class="pill-row">
+                  <span>Next.js 16</span>
+                  <span>React 19</span>
+                  <span>TypeScript</span>
+                  <span>Supabase</span>
+                  <span>Tailwind v4</span>
+                </div>
+                <div class="stack-actions">
+                  <a class="link-arrow" href="https://github.com/thanhphong28/nhahangchaulinh" target="_blank" rel="noopener">
+                    <span>Xem mã nguồn trên GitHub</span>
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 04: TFC-Boxing Studio Management -->
+          <article class="stack-card" style="--stack-i: 3;">
+            <span class="stack-watermark" aria-hidden="true">04</span>
+            <div class="stack-card-inner">
+              <div class="stack-media stack-media-contain">
+                <img src="images/tfc-boxing.webp" alt="TFC-Boxing Studio Management SaaS" width="800" height="500" loading="lazy" decoding="async">
+              </div>
+              <div class="stack-body">
+                <div class="stack-meta">
+                  <span class="stack-cat">04 / SAAS PLATFORM</span>
+                  <span class="stack-year">2026</span>
+                </div>
+                <h3 class="stack-title">TFC-Boxing Studio Management</h3>
+                <span class="stack-highlight">-80% Thao tác thủ công · QR Check-in</span>
+                <p class="stack-desc">
+                  Kiến trúc SaaS quản lý phòng tập toàn diện với Command Center, luồng thanh toán chặt chẽ và điểm danh QR Mobile-first, giúp doanh nghiệp cắt giảm <strong>80%</strong> thời gian quản lý thủ công.
+                </p>
+                <div class="pill-row">
+                  <span>React 18</span>
+                  <span>TypeScript</span>
+                  <span>Supabase</span>
+                  <span>shadcn/ui</span>
+                  <span>TanStack Query</span>
+                </div>
+                <div class="stack-actions">
+                  <span class="private-label"><i class="fas fa-lock" aria-hidden="true"></i> Private SaaS Repository</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 05: Couple Schedule & Master Plan -->
+          <article class="stack-card" style="--stack-i: 4;">
+            <span class="stack-watermark" aria-hidden="true">05</span>
+            <div class="stack-card-inner">
+              <div class="stack-media stack-media-contain">
+                <img src="images/couple-schedule.webp" alt="Couple Schedule & Master Plan Web App" width="800" height="500" loading="lazy" decoding="async">
+              </div>
+              <div class="stack-body">
+                <div class="stack-meta">
+                  <span class="stack-cat">05 / REALTIME WEB APP</span>
+                  <span class="stack-year">2026</span>
+                </div>
+                <h3 class="stack-title">Couple Schedule &amp; Master Plan</h3>
+                <span class="stack-highlight">Real-time Sync · Native Feel</span>
+                <p class="stack-desc">
+                  Web App quản lý lịch trình đồng bộ thời gian thực (Real-time Sync), tối ưu hóa bundle size với Vite và kiến tạo trải nghiệm tương tác mượt mà như một ứng dụng Native thực thụ.
+                </p>
+                <div class="pill-row">
+                  <span>React 19</span>
+                  <span>Vite</span>
+                  <span>Supabase</span>
+                  <span>Tailwind CSS</span>
+                </div>
+                <div class="stack-actions">
+                  <a class="link-arrow" href="https://schedule-couple.vercel.app/" target="_blank" rel="noopener">
+                    <span>Trải nghiệm Live Demo</span>
+                    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04. ĐỒ ÁN NỔI BẬT (INTERACTIVE ARCHIVE + SINGLE VIDEO MONITOR) ==================== -->
+    <section class="section-band" id="projects">
+      <div class="container">
+        <div class="section-top reveal reveal-3d">
+          <span class="section-index">03</span>
+          <h2 class="section-heading">Đồ án nổi bật</h2>
+          <p class="section-lead">
+            Cuộn xuống hoặc chọn từng đồ án để chuyển màn hình xem trước — chỉ giải mã duy nhất 1 luồng video tại một thời điểm để giữ máy luôn mát và mượt.
+          </p>
+        </div>
+
+        <div class="archive-scroll-runway" id="archiveRunway">
+        <div class="archive-stage-grid">
+          <div class="archive-list" role="tablist" aria-label="Danh sách đồ án nổi bật">
+            <button type="button"
+              class="archive-row is-active"
+              role="tab"
+              aria-selected="true"
+              data-video="images/pro4.mp4"
+              data-poster="images/pro4.webp"
+              data-url="cinema-booking.local/booking"
+              data-title="Cinema Booking Platform"
+              data-desc="Hệ thống đặt vé đa cụm rạp với cơ chế khóa ghế Concurrent (chống trùng vé), thanh toán QR Code và dashboard quản trị phân quyền chặt chẽ."
+              data-link="https://github.com/thanhphong28/Website-Cinema-Booking/tree/main"
+              data-link-label="Source Code trên GitHub">
+              <div class="archive-row-head">
+                <span class="archive-idx">01</span>
+                <span class="archive-name">Cinema Booking Platform</span>
+                <span class="archive-year">2025</span>
+              </div>
+              <p class="archive-summary">Đặt vé xem phim realtime, khóa ghế Concurrent chống trùng vé &amp; thanh toán QR.</p>
+              <div class="pill-row">
+                <span>.NET Core</span><span>C#</span><span>Bootstrap 5</span><span>SQL Server</span>
+              </div>
+            </button>
+
+            <button type="button"
+              class="archive-row"
+              role="tab"
+              aria-selected="false"
+              data-video="images/pro2.mp4"
+              data-poster="images/pro2.webp"
+              data-url="apple-store.demo"
+              data-title="Apple Store Minimalist"
+              data-desc="Nền tảng E-commerce tối giản tập trung vào tỷ lệ chuyển đổi (Conversion Rate), tối ưu luồng giỏ hàng – thanh toán không độ trễ và bảng quản trị tồn kho."
+              data-link="https://github.com/thanhphong28/Website-Apple-Store/tree/main"
+              data-link-label="Xem trên GitHub">
+              <div class="archive-row-head">
+                <span class="archive-idx">02</span>
+                <span class="archive-name">Apple Store Minimalist</span>
+                <span class="archive-year">2025</span>
+              </div>
+              <p class="archive-summary">Thương mại điện tử tối giản, luồng Checkout liền mạch &amp; quản trị kho hàng.</p>
+              <div class="pill-row">
+                <span>PHP</span><span>HTML5/CSS3</span><span>JavaScript</span><span>MySQL</span>
+              </div>
+            </button>
+
+            <button type="button"
+              class="archive-row"
+              role="tab"
+              aria-selected="false"
+              data-video="images/pro3.mp4"
+              data-poster="images/pro3.webp"
+              data-url="health-records.internal"
+              data-title="Medical Health Records (HIS)"
+              data-desc="Kiến trúc phần mềm y tế phân quyền RBAC 3 cấp (Bệnh nhân, Bác sĩ, Quản trị viên), đảm bảo bảo mật và truy xuất bệnh án khối lượng lớn với độ trễ thấp."
+              data-link="https://github.com/thanhphong28/Web_Quan_Ly_Ho_So_Y_Te/tree/main"
+              data-link-label="Xem trên GitHub">
+              <div class="archive-row-head">
+                <span class="archive-idx">03</span>
+                <span class="archive-name">Medical Health Records (HIS)</span>
+                <span class="archive-year">2024</span>
+              </div>
+              <p class="archive-summary">Quản lý hồ sơ bệnh án điện tử phân quyền RBAC 3 cấp độ &amp; RESTful API.</p>
+              <div class="pill-row">
+                <span>Java</span><span>MySQL</span><span>REST API</span><span>Frontend</span>
+              </div>
+            </button>
+
+            <button type="button"
+              class="archive-row"
+              role="tab"
+              aria-selected="false"
+              data-video="images/pro1.mp4"
+              data-poster="images/pro1.webp"
+              data-url="thanhphong28.github.io/shopbelieve"
+              data-title="Shoe Store &amp; Brand Concept"
+              data-desc="Thực nghiệm kỹ thuật Micro-interactions &amp; Scroll-driven Animations phong cách Nike bằng Vanilla JavaScript thuần, minh chứng khả năng kiểm soát DOM sâu."
+              data-link="https://thanhphong28.github.io/shopbelieve/index.html"
+              data-link-label="Mở Live Demo">
+              <div class="archive-row-head">
+                <span class="archive-idx">04</span>
+                <span class="archive-name">Shoe Store &amp; Brand Concept</span>
+                <span class="archive-year">2024</span>
+              </div>
+              <p class="archive-summary">Giao diện thời trang thể thao với Micro-interactions &amp; Vanilla JS thuần.</p>
+              <div class="pill-row">
+                <span>HTML5</span><span>CSS3 Grid</span><span>JavaScript ES6+</span>
+              </div>
+            </button>
           </div>
 
-          <!-- Direct Channels -->
-          <div class="spotlight-card contact-card-info reveal reveal-delay-1">
-            <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">
-              Kênh Liên Lạc Trực Tiếp
-            </h3>
-            <p style="font-size: 14px; color: var(--text-mid); line-height: 1.6;">
-              Bạn có thể sao chép nhanh email hoặc liên hệ trực tiếp qua số điện thoại bên dưới.
-            </p>
+          <div class="archive-monitor reveal reveal-3d" id="archiveStage">
+            <div class="monitor-frame">
+              <div class="media-bar">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="media-url" id="stageUrl">cinema-booking.local/booking</span>
+                <button type="button" class="stage-play-btn" id="stagePlayToggle" aria-label="Tạm dừng hoặc phát video">
+                  <i class="fas fa-pause" aria-hidden="true"></i>
+                  <span>Đang phát</span>
+                </button>
+              </div>
+              <div class="monitor-video-wrap">
+                <video id="archiveVideo" poster="images/pro4.webp" src="images/pro4.mp4" muted loop playsinline preload="none"></video>
+              </div>
+              <div class="monitor-caption">
+                <h3 class="monitor-title" id="stageTitle">Cinema Booking Platform</h3>
+                <p class="monitor-desc" id="stageDesc">
+                  Hệ thống đặt vé đa cụm rạp với cơ chế khóa ghế Concurrent (chống trùng vé), thanh toán QR Code và dashboard quản trị phân quyền chặt chẽ.
+                </p>
+                <a class="link-arrow" id="stageLink" href="https://github.com/thanhphong28/Website-Cinema-Booking/tree/main" target="_blank" rel="noopener">
+                  <span>Source Code trên GitHub</span>
+                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
 
-            <div style="margin: 8px 0;">
-              <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="777thanhphong@gmail.com">
-                <i class="far fa-copy"></i>
-                <span>777thanhphong@gmail.com</span>
-              </button>
+    <!-- ==================== 05. HỒ SƠ, KỸ NĂNG & THẾ GIỚI SÁNG TẠO (MONOGRAPH) ==================== -->
+    <section class="section-band" id="about">
+      <div class="container">
+        <div class="monograph-hero reveal reveal-3d">
+          <span class="section-index">04</span>
+          <blockquote class="pull-quote">
+            “Code không chỉ để chạy đúng — mà để người dùng cảm nhận <em>sự mượt mà</em> trong từng khung hình.”
+          </blockquote>
+          <p class="monograph-bio">
+            Tốt nghiệp chương trình Kỹ sư Kỹ thuật Phần mềm 5 năm tại Đại học Sài Gòn (SGU), tôi kết hợp sự khắt khe của tư duy hệ thống (Clean Code, DSA, State Management, Web Performance) với cảm quan thẩm mỹ thị giác và AI-assisted engineering để đưa sản phẩm từ ý tưởng tới thực tế nhanh và bền vững nhất.
+          </p>
+        </div>
+
+        <div class="monograph-grid">
+          <div class="monograph-col reveal reveal-3d">
+            <h3 class="col-heading">Kỹ năng chuyên môn</h3>
+
+            <div class="skill-group">
+              <h4>Frontend &amp; UI/UX</h4>
+              <div class="pill-row">
+                <span>ReactJS (18/19)</span>
+                <span>Next.js (16)</span>
+                <span>TypeScript</span>
+                <span>JavaScript (ES6+)</span>
+                <span>HTML5 / CSS3</span>
+                <span>Tailwind CSS (v4)</span>
+                <span>shadcn/ui</span>
+                <span>Framer Motion</span>
+                <span>TanStack Query</span>
+                <span>Bootstrap</span>
+              </div>
             </div>
 
-            <a class="contact-direct-link" href="tel:+84374272357">
-              <span><i class="fas fa-phone-alt" style="color: var(--pop); margin-right: 8px;"></i> (+84)
-                374-272-357</span>
-              <i class="fas fa-arrow-right" style="font-size: 12px; opacity: 0.5;"></i>
+            <div class="skill-group">
+              <h4>Backend &amp; Database</h4>
+              <div class="pill-row">
+                <span>Node.js</span>
+                <span>NestJS</span>
+                <span>Supabase</span>
+                <span>.NET Core (C#)</span>
+                <span>PHP</span>
+                <span>Java</span>
+                <span>RESTful API</span>
+                <span>PostgreSQL</span>
+                <span>MySQL / SQL Server</span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <h4>Systems, Mobile &amp; Tools</h4>
+              <div class="pill-row">
+                <span>Rust (Win32 / DirectComposition)</span>
+                <span>Kotlin (Android SDK)</span>
+                <span>Git / GitHub / GitLab</span>
+                <span>Vite</span>
+                <span>Figma</span>
+                <span>Photoshop</span>
+                <span>Premiere Pro</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="monograph-col reveal reveal-3d">
+            <h3 class="col-heading">Học vấn &amp; Chứng chỉ</h3>
+
+            <div class="cred-list">
+              <div class="cred-item">
+                <div class="cred-head">
+                  <strong>Đại học Sài Gòn (SGU)</strong>
+                  <span>2021 — 2026</span>
+                </div>
+                <p class="cred-sub">Kỹ sư Công nghệ Thông tin · Kỹ thuật Phần mềm</p>
+                <p class="cred-note">Chương trình 5 năm chuyên sâu DSA, OOP, Design Patterns, Kiến trúc hệ thống và Agile/Scrum.</p>
+              </div>
+
+              <div class="cred-item">
+                <div class="cred-head">
+                  <strong>Chứng chỉ TOEIC 515</strong>
+                  <span>01/2026</span>
+                </div>
+                <p class="cred-sub">IIG Vietnam</p>
+                <p class="cred-note">Đọc hiểu tài liệu kỹ thuật chuyên ngành và trao đổi chuyên môn hiệu quả.</p>
+              </div>
+
+              <div class="cred-item">
+                <div class="cred-head">
+                  <strong>Google UX Design</strong>
+                  <span>01/2026</span>
+                </div>
+                <p class="cred-sub">Coursera Professional Certificate</p>
+                <p class="cred-note">Nắm vững quy trình nghiên cứu người dùng, wireframe và thiết kế nguyên mẫu (prototype).</p>
+              </div>
+
+              <div class="cred-item">
+                <div class="cred-head">
+                  <strong>Google AI Essentials</strong>
+                  <span>01/2026</span>
+                </div>
+                <p class="cred-sub">Coursera Certificate</p>
+                <p class="cred-note">Ứng dụng AI vào quy trình kỹ thuật phần mềm để rút ngắn thời gian thực thi và tối ưu chất lượng.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="monograph-col reveal reveal-3d">
+            <h3 class="col-heading">Đam mê &amp; Sáng tạo</h3>
+
+            <div class="cred-list">
+              <div class="cred-item">
+                <div class="cred-head">
+                  <strong>Thiết kế &amp; Tư duy Thị giác</strong>
+                  <span>Visual Craft</span>
+                </div>
+                <p class="cred-note">
+                  Nghiên cứu ứng dụng AI trong sáng tác hình ảnh và video. Đam mê tái tạo các hệ thống thẩm mỹ khắt khe để mài giũa cảm quan về ánh sáng, màu sắc, typography và nhịp điệu bố cục UI.
+                </p>
+              </div>
+
+              <div class="cred-item">
+                <div class="cred-head">
+                  <strong>Sound Engineering</strong>
+                  <span>Audio Craft</span>
+                </div>
+                <p class="cred-note">
+                  Tự học và thực hành quy trình xử lý âm thanh kỹ thuật số (mixing &amp; mastering). Rèn luyện thính giác và sự tập trung vào các chi tiết vi mô (micro-details) — phẩm chất được đưa thẳng vào từng animation và tương tác web.
+                </p>
+              </div>
+
+              <div class="cred-item">
+                <div class="cred-head">
+                  <strong>Triết lý kỹ thuật</strong>
+                  <span>Product-Minded</span>
+                </div>
+                <p class="cred-note">
+                  Viết code không chỉ để chạy đúng yêu cầu, mà phải dễ bảo trì, mở rộng và tạo ra giá trị thực cho sản phẩm lẫn người dùng cuối.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06. KẾT NỐI & CÂU HỎI THƯỜNG GẶP ==================== -->
+    <section class="section-band section-contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal reveal-3d">
+          <p class="eyebrow">AVAILABLE FOR OPPORTUNITIES</p>
+          <h2 class="section-heading">Cùng tạo nên sản phẩm tiếp theo.</h2>
+          <p class="section-lead">
+            Luôn sẵn sàng cho vị trí Frontend / Fullstack Engineer toàn thời gian (On-site, Hybrid tại TP.HCM hoặc Remote) cũng như các dự án sản phẩm độc lập.
+          </p>
+
+          <div class="contact-channels">
+            <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="777thanhphong@gmail.com">
+              <i class="far fa-copy" aria-hidden="true"></i>
+              <span>777thanhphong@gmail.com</span>
+              <span class="copy-hint">Sao chép</span>
+            </button>
+
+            <a class="direct-row" href="tel:+84374272357">
+              <span><i class="fas fa-phone-alt" aria-hidden="true"></i> (+84) 374-272-357</span>
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
             </a>
 
-            <div class="contact-direct-link">
-              <span><i class="fas fa-map-marker-alt" style="color: var(--pop); margin-right: 8px;"></i> TP. Hồ Chí
-                Minh</span>
-              <span style="font-family: var(--mono); font-size: 11px; color: var(--emerald);">VIETNAM</span>
+            <div class="direct-row direct-static">
+              <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> TP. Hồ Chí Minh, Việt Nam</span>
+              <span class="mono-tag">GMT+7</span>
             </div>
+          </div>
 
-            <div style="display: flex; gap: 8px; margin-top: auto;">
-              <a class="project-action-link" style="flex: 1; justify-content: center;"
-                href="https://github.com/thanhphong28" target="_blank" rel="noopener">
-                <i class="fab fa-github"></i> GitHub
-              </a>
-              <a class="project-action-link" style="flex: 1; justify-content: center;"
-                href="https://www.facebook.com/breezeboy281/" target="_blank" rel="noopener">
-                <i class="fab fa-facebook-f"></i> Facebook
-              </a>
-            </div>
+          <div class="faq-block">
+            <h3 class="col-heading">Câu hỏi thường gặp</h3>
+            <details class="faq-disclosure">
+              <summary>Bạn đang tìm kiếm cơ hội công việc như thế nào?</summary>
+              <p>Tôi sẵn sàng đảm nhận vị trí Frontend Developer hoặc Fullstack-oriented Engineer toàn thời gian, tập trung vào ReactJS, Next.js, TypeScript và tối ưu trải nghiệm sản phẩm.</p>
+            </details>
+            <details class="faq-disclosure">
+              <summary>Hình thức làm việc mà bạn có thể đáp ứng?</summary>
+              <p>Có thể làm việc On-site, Hybrid tại TP. Hồ Chí Minh hoặc Remote toàn phần cho các đội ngũ trong và ngoài nước.</p>
+            </details>
+            <details class="faq-disclosure">
+              <summary>Quy trình xây dựng một sản phẩm giao diện của bạn?</summary>
+              <p>Bắt đầu từ phân tích bài toán nghiệp vụ và prototype UI/UX trên Figma, thiết kế kiến trúc component rõ ràng, tích hợp API chuẩn mực và kiểm thử hiệu năng thực tế trên cả thiết bị cấu hình trung bình.</p>
+            </details>
           </div>
         </div>
 
-        <!-- FAQ Accordion -->
-        <div class="faq-wrap reveal">
-          <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 20px; letter-spacing: -0.4px;">
-            Câu Hỏi Thường Gặp
-          </h3>
+        <div class="contact-form-panel reveal reveal-3d">
+          <h3 class="form-panel-title">Gửi tin nhắn trực tiếp</h3>
+          <form id="contactForm" action="https://formsubmit.co/777thanhphong@gmail.com" method="POST">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_subject" value="[Portfolio] Tin nhắn liên hệ mới">
 
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              Bạn có đang tìm kiếm cơ hội việc làm mới không?
-              <i class="fas fa-chevron-down faq-icon"></i>
-            </button>
-            <div class="faq-answer">
-              <p>Có, tôi luôn sẵn sàng đón nhận cơ hội Frontend Developer toàn thời gian hoặc dự án tự do (Freelance),
-                tập trung vào ReactJS, Next.js và UI/UX.</p>
+            <div class="field-group">
+              <label for="contactName">Họ và tên</label>
+              <input type="text" id="contactName" name="name" placeholder="Nguyễn Minh Anh" required autocomplete="name">
             </div>
-          </div>
 
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              Hình thức làm việc mà bạn có thể đáp ứng?
-              <i class="fas fa-chevron-down faq-icon"></i>
-            </button>
-            <div class="faq-answer">
-              <p>Tôi có thể làm việc On-site, Hybrid tại khu vực TP. Hồ Chí Minh hoặc Remote hoàn toàn cho các doanh
-                nghiệp trong và ngoài nước.</p>
+            <div class="field-group">
+              <label for="contactEmail">Địa chỉ email</label>
+              <input type="email" id="contactEmail" name="email" placeholder="hr@congty.vn" required autocomplete="email">
             </div>
-          </div>
 
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              Quy trình phát triển một giao diện web của bạn như thế nào?
-              <i class="fas fa-chevron-down faq-icon"></i>
-            </button>
-            <div class="faq-answer">
-              <p>Tôi bắt đầu từ nghiên cứu yêu cầu & thiết kế Figma (wireframe/prototype), phân rã component logic, viết
-                mã nguồn sạch (clean code), tích hợp API và tối ưu hiệu suất tốc độ tải cũng như khả năng hiển thị tương
-                thích trên mọi thiết bị.</p>
+            <div class="field-group">
+              <label for="contactMessage">Nội dung trao đổi</label>
+              <textarea id="contactMessage" name="message" rows="5" placeholder="Mô tả vị trí tuyển dụng, dự án hoặc lịch phỏng vấn bạn muốn trao đổi..." required></textarea>
             </div>
-          </div>
+
+            <div id="contactFormStatus" class="form-status-msg" style="display: none;" role="alert"></div>
+
+            <button type="submit" id="contactSubmitBtn" class="btn-primary btn-submit">
+              <span>Gửi tin nhắn</span>
+              <i class="fas fa-paper-plane" aria-hidden="true"></i>
+            </button>
+          </form>
         </div>
       </div>
     </section>
@@ -747,30 +799,24 @@
   </main>
 
   <!-- ══════════════════════════════════════════
-         FOOTER
-         ══════════════════════════════════════════ -->
+       MINIMAL SINGLE-ROW FOOTER
+       ══════════════════════════════════════════ -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-copy">
-        <span class="nav-brand-dot"></span> © 2026 NGUYỄN THANH PHONG — DESIGNED WITH TASTE & 3D SPATIAL DEPTH
-      </p>
+      <div class="footer-brand-copy">
+        <img src="images/breeze-sigil-icon.webp" alt="" width="20" height="20" class="footer-sigil">
+        <p class="footer-copy">© 2026 Nguyễn Thanh Phong — Frontend &amp; Systems Engineer</p>
+      </div>
       <div class="footer-links">
-        <a href="https://github.com/thanhphong28" target="_blank" rel="noopener">
-          <i class="fab fa-github"></i> GitHub
-        </a>
-        <a href="https://www.facebook.com/breezeboy281/" target="_blank" rel="noopener">
-          <i class="fab fa-facebook-f"></i> Facebook
-        </a>
-        <a href="mailto:777thanhphong@gmail.com">
-          <i class="far fa-envelope"></i> Email
-        </a>
+        <a href="https://github.com/thanhphong28" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.facebook.com/breezeboy281/" target="_blank" rel="noopener">Facebook</a>
+        <a href="mailto:777thanhphong@gmail.com">Email</a>
+        <a href="#top" class="back-top">Lên đầu trang <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
       </div>
     </div>
   </footer>
 
-
-
-  <script src="scripts/main.js?ver=9.3.0"></script>
+  <script src="scripts/main.js?ver=11.0.0"></script>
 </body>
 
 </html>
