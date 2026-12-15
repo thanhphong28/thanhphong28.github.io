@@ -120,9 +120,13 @@
             <span class="crosshair ch-bl" aria-hidden="true">+</span>
             <span class="crosshair ch-br" aria-hidden="true">+</span>
 
-            <div class="plate-image-box">
-              <img src="images/avatar-3d-cutout.webp" alt="Chân dung Nguyễn Thanh Phong" width="380" height="460" fetchpriority="high" decoding="async">
-              <span class="plate-tag">BREEZE // 026</span>
+            <div class="plate-image-box" id="portraitRevealBox">
+              <img class="plate-img-base" src="images/avatar-formal-cutout.webp" alt="Chân dung Nguyễn Thanh Phong" width="380" height="460" fetchpriority="high" decoding="async" draggable="false">
+              <div class="plate-reveal-layer" aria-hidden="true">
+                <img class="plate-img-reveal" src="images/avatar-3d-cutout.webp" alt="" width="380" height="460" decoding="async" draggable="false">
+              </div>
+              <span class="plate-lens" aria-hidden="true"></span>
+              <span class="plate-tag">BREEZE BOY // 777</span>
             </div>
 
             <div class="plate-meta">

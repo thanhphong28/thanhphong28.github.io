@@ -574,6 +574,95 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  /* ── 10b. Hero Portrait Dual-Layer Cursor Reveal ── */
+  const portraitBox = document.getElementById("portraitRevealBox");
+  if (portraitBox) {
+    const revealLayer = portraitBox.querySelector(".plate-reveal-layer");
+    const lensEl = portraitBox.querySelector(".plate-lens");
+    if (revealLayer) {
+      const TARGET_RADIUS = 115;
+      let targetX = 0;
+      let targetY = 0;
+      let curX = 0;
+      let curY = 0;
+      let targetR = 0;
+      let curR = 0;
+      let rafId = 0;
+      let hovering = false;
+
+      const updatePointer = (e, snap) => {
+        const rect = portraitBox.getBoundingClientRect();
+        targetX = e.clientX - rect.left;
+        targetY = e.clientY - rect.top;
+        if (snap) {
+          curX = targetX;
+          curY = targetY;
+        }
+      };
+
+      const renderReveal = () => {
+        rafId = 0;
+        const posEase = prefersReducedMotion ? 1 : 0.24;
+        const radEase = prefersReducedMotion ? 1 : 0.18;
+
+        curX += (targetX - curX) * posEase;
+        curY += (targetY - curY) * posEase;
+        curR += (targetR - curR) * radEase;
+
+        if (Math.abs(targetX - curX) < 0.2) curX = targetX;
+        if (Math.abs(targetY - curY) < 0.2) curY = targetY;
+        if (Math.abs(targetR - curR) < 0.4) curR = targetR;
+
+        revealLayer.style.setProperty("--mx", `${curX.toFixed(1)}px`);
+        revealLayer.style.setProperty("--my", `${curY.toFixed(1)}px`);
+        revealLayer.style.setProperty("--mr", `${curR.toFixed(1)}px`);
+
+        if (lensEl) {
+          const d = TARGET_RADIUS * 1.85;
+          const scale = Math.max(0.2, curR / TARGET_RADIUS);
+          lensEl.style.setProperty("--lens-size", `${d}px`);
+          lensEl.style.transform = `translate3d(${(curX - d / 2).toFixed(1)}px, ${(curY - d / 2).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        }
+
+        const active = curR > 0.5;
+        portraitBox.classList.toggle("is-revealing", active);
+
+        if (hovering || active || Math.abs(targetR - curR) >= 0.4) {
+          rafId = requestAnimationFrame(renderReveal);
+        }
+      };
+
+      const kick = () => {
+        if (!rafId) rafId = requestAnimationFrame(renderReveal);
+      };
+
+      portraitBox.addEventListener("pointerenter", (e) => {
+        hovering = true;
+        targetR = TARGET_RADIUS;
+        portraitBox.classList.add("is-hovering");
+        updatePointer(e, curR < 1);
+        kick();
+      });
+
+      portraitBox.addEventListener("pointermove", (e) => {
+        if (!hovering) {
+          hovering = true;
+          targetR = TARGET_RADIUS;
+          portraitBox.classList.add("is-hovering");
+        }
+        updatePointer(e, false);
+        kick();
+      });
+
+      portraitBox.addEventListener("pointerleave", () => {
+        hovering = false;
+        targetR = 0;
+        portraitBox.classList.remove("is-hovering");
+        kick();
+      });
+    }
+  }
+
   // Re-measure after fonts/images settle so sticky-stack thresholds are exact
   window.addEventListener("load", () => {
     measureLayout();
