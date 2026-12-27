@@ -1086,6 +1086,10 @@ main,
 
 .stack-actions {
   margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
 }
 
 .private-label {
