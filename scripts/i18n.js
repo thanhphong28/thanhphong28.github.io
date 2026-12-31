@@ -29,7 +29,7 @@
       // Hero
       heroEyebrow: "FRONTEND · MOBILE · FULL-STACK",
       heroLine1: "Nguyen Thanh",
-      heroSubtext: "Product-minded Frontend & Mobile Engineer building reliable Web, Mobile, and Desktop software — from an EMR system serving nearly 200 clinics to 3D WebGL, Kotlin Android, and Rust.",
+      heroSubtext: "Frontend & Mobile Engineer with a full-stack orientation, building Web, Mobile, and Desktop products for real-world operations — from an EMR system serving nearly 200 clinics to 3D WebGL, Kotlin Android, and Rust.",
       heroCtaWork: "View projects",
       heroCtaCv: "Download CV (PDF)",
       heroCity: "HO CHI MINH CITY · GMT+7",
@@ -124,7 +124,7 @@
 
       // Section 04: Monograph / About
       aboutQuote: "“Great software doesn’t just pass logic checks — it feels <em>light and effortless</em> in real users’ hands.”",
-      aboutBio: "Software Engineering graduate (5-year B.Eng. program) from Saigon University. Hands-on across the full product stack — from UI architecture and 60/120fps motion to backend data modeling — prioritizing clean, maintainable code that runs reliably even on mid-range devices.",
+      aboutBio: "Software Engineering graduate (5-year engineering program) from Saigon University. Comfortable owning products end-to-end — from UI and 60/120fps motion to backend data structures — prioritizing readable, maintainable code that runs reliably even on mid-range devices.",
       skillsHeading: "Technical Skills",
       eduHeading: "Education & Certifications",
       sguName: "Saigon University (SGU)",
@@ -134,10 +134,10 @@
       toeicNote: "Comfortable reading technical documentation and communicating in daily engineering workflows.",
       uxNote: "User research, wireframing, and interactive product prototyping.",
       aiNote: "Applying AI tools to accelerate testing and automate repetitive development workflows.",
-      beyondHeading: "Beyond Code",
-      beyond1Title: "Visual & UI Craft",
+      beyondHeading: "Passions & Craft",
+      beyond1Title: "Visual & UI Design",
       beyond1Note: "Regularly recreate complex interfaces and experiment with visual media to sharpen instincts for layout, typography, lighting, and UI motion rhythm.",
-      beyond2Note: "Self-taught digital mixing & mastering. Paying close attention to subtle sonic details carries over into smoother animations and tactile UI feedback.",
+      beyond2Note: "Self-taught digital mixing & mastering. Attentive listening to subtle audio details carries over into smoother animations and tactile UI interactions.",
       beyond3Title: "Product Mindset",
       beyond3Note: "Shipping code isn’t the finish line — great software runs reliably in production, stays maintainable as teams grow, and solves user problems cleanly.",
 
@@ -303,7 +303,7 @@
       toeicNote: "Đọc hiểu tài liệu kỹ thuật tiếng Anh và trao đổi công việc hàng ngày.",
       uxNote: "Quy trình nghiên cứu người dùng, wireframe và dựng prototype sản phẩm.",
       aiNote: "Ứng dụng công cụ AI để tăng tốc kiểm thử và xử lý các tác vụ lặp trong phát triển phần mềm.",
-      beyondHeading: "Ngoài giờ code",
+      beyondHeading: "Đam mê & Sáng tạo",
       beyond1Title: "Thiết kế & Thị giác",
       beyond1Note: "Thường xuyên dựng lại các giao diện khó và thử nghiệm hình ảnh/video để rèn mắt nhìn về bố cục, typography, ánh sáng và nhịp chuyển động UI.",
       beyond2Note: "Tự học mixing & mastering âm thanh số. Thói quen nghe kỹ từng chi tiết nhỏ giúp tôi để tâm hơn đến độ mượt của animation và cảm giác bấm trên giao diện.",
