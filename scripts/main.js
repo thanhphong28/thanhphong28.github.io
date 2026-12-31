@@ -29,12 +29,14 @@ document.addEventListener("DOMContentLoaded", () => {
   let stageInView = false;
   let activeArchiveIdx = 0;
 
+  const i18nT = (key, fallback) => (window.PortfolioI18n ? window.PortfolioI18n.t(key) : fallback);
+
   const syncPlayButton = () => {
     if (!stagePlayToggle || !archiveVideo) return;
     const isPlaying = !archiveVideo.paused && !archiveVideo.ended;
     stagePlayToggle.innerHTML = isPlaying
-      ? `<i class="fas fa-pause" aria-hidden="true"></i><span>Đang phát</span>`
-      : `<i class="fas fa-play" aria-hidden="true"></i><span>Tạm dừng</span>`;
+      ? `<i class="fas fa-pause" aria-hidden="true"></i><span>${i18nT("videoPlaying", "Playing")}</span>`
+      : `<i class="fas fa-play" aria-hidden="true"></i><span>${i18nT("videoPaused", "Paused")}</span>`;
   };
 
   const selectArchiveRow = (row, idx) => {
@@ -52,9 +54,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const posterSrc = row.getAttribute("data-poster");
     const urlText = row.getAttribute("data-url");
     const titleText = row.getAttribute("data-title");
-    const descText = row.getAttribute("data-desc");
+    const descKey = row.getAttribute("data-desc-key");
+    const descText = descKey ? i18nT(descKey, row.getAttribute("data-desc")) : row.getAttribute("data-desc");
     const linkHref = row.getAttribute("data-link");
-    const linkLabel = row.getAttribute("data-link-label");
+    const linkLabelKey = row.getAttribute("data-link-label-key");
+    const linkLabel = linkLabelKey ? i18nT(linkLabelKey, row.getAttribute("data-link-label")) : row.getAttribute("data-link-label");
 
     if (stageUrl && urlText) stageUrl.textContent = urlText;
     if (stageTitle && titleText) stageTitle.textContent = titleText;
@@ -464,10 +468,10 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         await navigator.clipboard.writeText(email);
         if (hintEl) {
-          hintEl.textContent = "Đã sao chép";
+          hintEl.textContent = i18nT("copiedHint", "Copied");
           hintEl.style.color = "var(--emerald)";
           setTimeout(() => {
-            hintEl.textContent = "Sao chép";
+            hintEl.textContent = i18nT("copyHint", "Copy");
             hintEl.style.color = "";
           }, 2200);
         }
@@ -493,7 +497,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!name || !email || !message) {
         if (contactFormStatus) {
           contactFormStatus.className = "form-status-msg error";
-          contactFormStatus.innerHTML = `<i class="fas fa-exclamation-circle" aria-hidden="true"></i> <div>Vui lòng điền đầy đủ thông tin trước khi gửi.</div>`;
+          contactFormStatus.innerHTML = `<i class="fas fa-exclamation-circle" aria-hidden="true"></i> <div>${i18nT("formErrEmpty", "Please fill in all fields before sending.")}</div>`;
           contactFormStatus.style.display = "flex";
         }
         return;
@@ -501,7 +505,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const originalBtnHtml = contactSubmitBtn.innerHTML;
       contactSubmitBtn.disabled = true;
-      contactSubmitBtn.innerHTML = `<i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> <span>Đang gửi tin nhắn...</span>`;
+      contactSubmitBtn.innerHTML = `<i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> <span>${i18nT("formSending", "Sending message...")}</span>`;
       if (contactFormStatus) contactFormStatus.style.display = "none";
 
       try {
@@ -515,7 +519,7 @@ document.addEventListener("DOMContentLoaded", () => {
             name,
             email,
             message,
-            _subject: `[Portfolio Contact] Tin nhắn mới từ ${name}`,
+            _subject: `[Portfolio Contact] New message from ${name}`,
             _template: "table",
             _captcha: "false"
           })
@@ -523,19 +527,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const data = await response.json();
         if (response.ok && (data.success === "true" || data.success === true)) {
-          contactSubmitBtn.innerHTML = `<i class="fas fa-check" aria-hidden="true"></i> <span>Đã gửi thành công</span>`;
+          contactSubmitBtn.innerHTML = `<i class="fas fa-check" aria-hidden="true"></i> <span>${i18nT("formSent", "Sent successfully")}</span>`;
           if (contactFormStatus) {
             contactFormStatus.className = "form-status-msg success";
-            contactFormStatus.innerHTML = `<i class="fas fa-check-circle" aria-hidden="true"></i> <div>Tin nhắn đã được gửi tới Nguyễn Thanh Phong. Cảm ơn bạn đã liên hệ.</div>`;
+            contactFormStatus.innerHTML = `<i class="fas fa-check-circle" aria-hidden="true"></i> <div>${i18nT("formSuccess", "Your message has been sent to Nguyen Thanh Phong. Thank you for reaching out.")}</div>`;
             contactFormStatus.style.display = "flex";
           }
           contactForm.reset();
           setTimeout(() => {
             contactSubmitBtn.disabled = false;
-            contactSubmitBtn.innerHTML = originalBtnHtml;
+            contactSubmitBtn.innerHTML = `<span>${i18nT("formSubmit", "Send message")}</span><i class="fas fa-paper-plane" aria-hidden="true"></i>`;
           }, 2600);
         } else {
-          throw new Error(data.message || "Gửi không thành công");
+          throw new Error(data.message || "Submission failed");
         }
       } catch (err) {
         console.error("Form submission error:", err);
@@ -543,8 +547,8 @@ document.addEventListener("DOMContentLoaded", () => {
         contactSubmitBtn.innerHTML = originalBtnHtml;
         if (contactFormStatus) {
           contactFormStatus.className = "form-status-msg error";
-          const mailtoFallback = `mailto:777thanhphong@gmail.com?subject=${encodeURIComponent(`[Portfolio] Liên hệ từ ${name}`)}&body=${encodeURIComponent(`Họ tên: ${name}\nEmail: ${email}\n\nNội dung:\n${message}`)}`;
-          contactFormStatus.innerHTML = `<i class="fas fa-exclamation-triangle" aria-hidden="true"></i> <div>Không thể gửi tự động. Bạn có thể <a href="${mailtoFallback}" style="text-decoration:underline;color:var(--ink);">bấm vào đây để gửi trực tiếp qua Email</a>.</div>`;
+          const mailtoFallback = `mailto:777thanhphong@gmail.com?subject=${encodeURIComponent(`[Portfolio] Contact from ${name}`)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+          contactFormStatus.innerHTML = `<i class="fas fa-exclamation-triangle" aria-hidden="true"></i> <div>${i18nT("formErrPrefix", "Could not send automatically. You can ")}<a href="${mailtoFallback}" style="text-decoration:underline;color:var(--ink);">${i18nT("formErrLink", "click here to send via Email directly")}</a>${i18nT("formErrSuffix", ".")}</div>`;
           contactFormStatus.style.display = "flex";
         }
       }
@@ -662,6 +666,16 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
   }
+
+  // Sync dynamic archive monitor & layout metrics when language changes
+  document.addEventListener("portfolio:langchange", () => {
+    if (archiveRows[activeArchiveIdx]) {
+      selectArchiveRow(archiveRows[activeArchiveIdx], activeArchiveIdx);
+    }
+    syncPlayButton();
+    measureLayout();
+    scheduleTick();
+  });
 
   // Re-measure after fonts/images settle so sticky-stack thresholds are exact
   window.addEventListener("load", () => {
